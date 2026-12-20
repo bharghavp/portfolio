@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building Your First MCP Server in C# (Step by Step) | Bhargav Patel</title>
+    <meta
+      name="description"
+      content="Build your first MCP server in C# step by step: understand host, MCP client and MCP server, add calculator tools with McpServerTool and Description attributes, test with MCP Inspector, and call tools from your own C# MCP client."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Building Your First MCP Server in C# (Step by Step)"
+    />
+    <meta
+      property="og:description"
+      content="Build your first MCP server in C# step by step: understand host, MCP client and MCP server, add calculator tools with McpServerTool and Description attributes, test with MCP Inspector, and call tools from your own C# MCP client."
+    />
+    <meta
+      property="og:url"
+      content="https://bhargavpatel-dev.netlify.app/blog/building-first-mcp-server-csharp"
+    />
+    <meta property="og:site_name" content="Bhargav Patel" />
+    <meta name="theme-color" content="#050508" />
+    <link
+      rel="canonical"
+      href="https://bhargavpatel-dev.netlify.app/blog/building-first-mcp-server-csharp"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050508;
+        --surface: #0f0f15;
+        --text: #e8e8f0;
+        --muted: #b6c0d0;
+        --line: #282833;
+        --accent: #d4af37;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+      a {
+        color: inherit;
+      }
+      .container {
+        width: min(1120px, calc(100% - 3rem));
+        margin: 0 auto;
+      }
+      main {
+        padding: 2.8rem 0 1rem;
+      }
+      .series-label {
+        color: var(--accent);
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      h1 {
+        margin: 0.75rem 0 1.2rem;
+        font-size: 2.75rem;
+        line-height: 1.12;
+      }
+      .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.2rem;
+        padding: 0 0 1.5rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.67rem;
+      }
+      .post-meta strong {
+        color: var(--text);
+        font-weight: 400;
+      }
+      .post-content {
+        max-width: 960px;
+        margin: 2rem auto 0;
+        color: var(--text);
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+      .post-content h2 {
+        margin: 2rem 0 0.7rem;
+        color: var(--text);
+        font-size: 1.8rem;
+      }
+      .post-content h3 {
+        margin: 1.35rem 0 0.55rem;
+        color: var(--text);
+        font-size: 1.35rem;
+      }
+      .post-content p + p {
+        margin-top: 1rem;
+      }
+      .post-content strong {
+        color: var(--text);
+        font-weight: 400;
+      }
+      .post-content em {
+        color: var(--text);
+      }
+      .post-content ul,
+      .post-content ol {
+        padding-left: 1.5rem;
+        margin: 0.8rem 0 1rem;
+      }
+      .post-content li + li {
+        margin-top: 0.5rem;
+      }
+      .code-block {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0;
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        font-family: "Geist Mono", monospace;
+        font-size: 0.78rem;
+        line-height: 1.8;
+        white-space: pre;
+        overflow-wrap: normal;
+        tab-size: 4;
+      }
+      .code-sample {
+        position: relative;
+        max-width: 100%;
+        min-width: 0;
+        margin: 1.2rem 0;
+      }
+      .article-figure {
+        margin: 1.5rem 0;
+      }
+      .article-figure img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .article-figure figcaption {
+        margin-top: 0.65rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+        line-height: 1.6;
+      }
+      .table-scroll {
+        max-width: 100%;
+        margin: 1.2rem 0;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .comparison-table {
+        width: 100%;
+        min-width: 44rem;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .comparison-table th {
+        background: rgba(212, 175, 55, 0.08);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .comparison-table td:first-child {
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .comparison-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .code-block code {
+        font: inherit;
+      }
+      .code-keyword {
+        color: #82b7ff;
+      }
+      .code-type {
+        color: #8fd4df;
+      }
+      .code-attribute {
+        color: #b89bff;
+      }
+      .code-string {
+        color: #e8ca76;
+      }
+      .code-comment {
+        color: var(--muted);
+      }
+      .copy-code {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.55rem;
+        z-index: 1;
+        min-height: 2rem;
+        padding: 0.35rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #17171e;
+        color: var(--text);
+        font:
+          500 0.7rem "Inter",
+          sans-serif;
+        cursor: pointer;
+      }
+      .copy-code:hover {
+        border-color: var(--accent);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .takeaway {
+        margin: 1rem 0;
+        padding: 1.2rem 1.4rem;
+        border-left: 2px solid var(--accent);
+        background: rgba(212, 175, 55, 0.08);
+        color: var(--text);
+        font-family: "EB Garamond", serif;
+        font-size: 1.35rem;
+      }
+      .post-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 3.5rem;
+        padding: 1.5rem 0 2rem;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 650px) {
+        .container {
+          width: calc(100% - 2.5rem);
+        }
+        main {
+          padding-top: 3rem;
+        }
+        h1 {
+          font-size: 2.25rem;
+        }
+        .post-content {
+          font-size: 0.94rem;
+        }
+        .post-content h2 {
+          font-size: 1.55rem;
+        }
+        .post-footer {
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a
+          class="nav-brand"
+          href="../index.html#home"
+          aria-label="Bhargav Patel, home"
+        >
+          <span class="brand-mark">BP.</span>
+          <span class="brand-name">Bhargav Patel</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          class="nav-links"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <a class="nav-link" href="../index.html#home">Home</a>
+          <a class="nav-link" href="./index.html">Blog</a>
+          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download
+            >Resume</a
+          >
+          <a class="nav-link" href="../index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="main-content">
+      <p class="series-label">MCP for .NET Developers · Part 2</p>
+      <h1>Building Your First MCP Server in C# (Step by Step)</h1>
+      <div class="post-meta">
+        <span>By <strong>Bhargav Patel</strong></span>
+        <span
+          >Published: <time datetime="2026-12-20">20 December 2026</time></span
+        >
+        <span>Reading time: <strong>10 min read</strong></span>
+      </div>
+
+      <article class="post-content">
+        <p>
+          In <a href="./mcp-vs-api-dotnet.html">Part 1</a>, I asked why we need
+          an MCP server if we already have an API. This week I stopped only
+          reading about MCP and built my first demo: an MCP client and an MCP
+          server in C#, with simple calculator tools — add, subtract, multiply,
+          and divide.
+        </p>
+        <p>
+          A calculator does not need MCP in real life. That is exactly why it is
+          a good first project. The business logic is boring, so you can focus
+          on the protocol: how a server exposes tools, how a client discovers
+          them, and how the AI knows when to call each one.
+        </p>
+        <p>
+          This post is the step-by-step version of what I built, explained from
+          zero for .NET developers.
+        </p>
+
+        <h2>What you will build</h2>
+        <p>By the end, you will have a local MCP server in C# that exposes four tools:</p>
+        <ul>
+          <li><code>add</code> — adds two numbers</li>
+          <li><code>subtract</code> — subtracts the second number from the first</li>
+          <li><code>multiply</code> — multiplies two numbers</li>
+          <li>
+            <code>divide</code> — divides the first number by the second, with a
+            divide-by-zero check
+          </li>
+        </ul>
+        <p>
+          The server runs locally over <strong>stdio</strong>, which means the
+          client starts it as a process on your own machine and talks to it
+          through standard input and output. No API key, no database, and no
+          cloud account are needed.
+        </p>
+
+        <h2>
+          First understand the three main pieces: Host, MCP Client, and MCP
+          Server
+        </h2>
+        <p>
+          Before writing code, understand who does what. Many beginners mix up
+          the client and the server.
+        </p>
+        <div
+          class="table-scroll"
+          role="region"
+          aria-label="Host, MCP Client, MCP Server, and Tools table"
+          tabindex="0"
+        >
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Piece</th>
+                <th scope="col">What it is</th>
+                <th scope="col">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Host</strong></td>
+                <td>The AI application the user talks to</td>
+                <td>Copilot in VS Code, Cursor, Claude, or your own AI app</td>
+              </tr>
+              <tr>
+                <td><strong>MCP Client</strong></td>
+                <td>
+                  The connector inside the host. It connects to a server, asks
+                  what tools are available, and calls a tool when needed
+                </td>
+                <td>
+                  The MCP client inside Copilot/Cursor, or a small C# client you
+                  write yourself
+                </td>
+              </tr>
+              <tr>
+                <td><strong>MCP Server</strong></td>
+                <td>
+                  Your program that exposes tools, resources, and prompts in the
+                  standard MCP format
+                </td>
+                <td>Our <code>CalculatorMcpServer</code> C# project</td>
+              </tr>
+              <tr>
+                <td><strong>Tools</strong></td>
+                <td>The actual actions the server exposes</td>
+                <td>
+                  <code>add</code>, <code>subtract</code>, <code>multiply</code>,
+                  <code>divide</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Simple flow:</p>
+        <ol>
+          <li>The user asks the host a question.</li>
+          <li>The host's MCP client connects to the MCP server.</li>
+          <li>
+            The client asks the server: "What tools do you have?" This is tool
+            discovery.
+          </li>
+          <li>The server returns tool names, descriptions, and input schemas.</li>
+          <li>The AI model reads the descriptions and decides which tool to call.</li>
+          <li>The client sends the tool call to the server.</li>
+          <li>The server runs your C# method and returns the result.</li>
+          <li>
+            The host gives that result back to the AI model, which answers the
+            user.
+          </li>
+        </ol>
+        <figure class="article-figure">
+          <img
+            src="./images/mcp-client-server-architecture.png"
+            alt="Diagram showing Host, MCP Client, MCP Server, Tools, and MCP Inspector"
+          />
+          <figcaption>
+            Figure 1: The host contains the MCP client. The client talks to the
+            MCP server over stdio. The server exposes your C# methods as tools.
+            MCP Inspector is a test client for checking the server manually.
+          </figcaption>
+        </figure>
+
+        <h3>MCP Server in detail</h3>
+        <p>
+          The MCP server is where your capability lives. In a real company
+          project, the server might wrap an Order API, a database, Jira, GitHub,
+          or an internal product. The server decides:
+        </p>
+        <ul>
+          <li>
+            Which tools to expose, and which internal operations to keep hidden
+          </li>
+          <li>
+            What each tool is called and how the AI should understand it,
+            through <code>[Description]</code>
+          </li>
+          <li>What input each tool accepts, through method parameters</li>
+          <li>What result or error to return</li>
+          <li>
+            Later, in production: authentication, authorization, audit logs,
+            rate limits, and human approval for dangerous actions
+          </li>
+        </ul>
+        <p>
+          The server does <strong>not</strong> contain the AI model. It does not
+          decide which tool to call. It only publishes capabilities and
+          executes them when a client asks.
+        </p>
+
+        <h3>MCP Client in detail</h3>
+        <p>
+          The MCP client is the connector. It does not contain your business
+          logic either. Its job is communication:
+        </p>
+        <ul>
+          <li>Start or connect to the server</li>
+          <li>Complete the MCP handshake and learn the server's capabilities</li>
+          <li>List tools, resources, and prompts</li>
+          <li>Send tool calls with arguments</li>
+          <li>Receive results and errors</li>
+          <li>
+            Give tool definitions to the AI model so the model can choose
+          </li>
+        </ul>
+        <p>
+          When you use Copilot or Cursor, the client is already built into that
+          host. When you build your own AI application, you write the client
+          yourself using the SDK, as shown later in this post.
+        </p>
+        <p>
+          One host can connect to multiple MCP servers at the same time — for
+          example, one server for GitHub, one for your database, and one for
+          your internal API. That is the power of a standard protocol: build the
+          server once, and many hosts can use it.
+        </p>
+
+        <h2>Step 1: Create the project</h2>
+        <p>
+          You need the .NET SDK installed. The MCP C# SDK package supports .NET
+          8 and later. Create a console project and add two packages:
+        </p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="create-project-code"
+            aria-label="Copy bash sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="create-project-code">dotnet new console -n CalculatorMcpServer
+cd CalculatorMcpServer
+dotnet add package ModelContextProtocol
+dotnet add package Microsoft.Extensions.Hosting</code></pre>
+        </div>
+        <p>
+          <code>ModelContextProtocol</code> is the official C# SDK. For a local
+          stdio server, it gives you hosting, dependency injection, and
+          attribute-based discovery of tools, resources, and prompts.
+          <code>Microsoft.Extensions.Hosting</code> gives you the host builder
+          used in <code>Program.cs</code>.
+        </p>
+
+        <h2>Step 2: Wire up the server in Program.cs</h2>
+        <p>Replace <code>Program.cs</code> with this:</p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="program-code"
+            aria-label="Copy C# sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="program-code"><span class="code-keyword">using</span> <span class="code-type">Microsoft.Extensions.DependencyInjection</span>;
+<span class="code-keyword">using</span> <span class="code-type">Microsoft.Extensions.Hosting</span>;
+<span class="code-keyword">using</span> <span class="code-type">Microsoft.Extensions.Logging</span>;
+
+<span class="code-keyword">var</span> builder = Host.CreateApplicationBuilder(args);
+
+<span class="code-comment">// MCP messages use stdout, so send logs to stderr.</span>
+builder.Logging.AddConsole(options =&gt;
+{
+options.LogToStandardErrorThreshold = LogLevel.Trace;
+});
+
+builder.Services
+.AddMcpServer()
+.WithStdioServerTransport()
+.WithToolsFromAssembly();
+
+<span class="code-keyword">await</span> builder.Build().RunAsync();</code></pre>
+        </div>
+        <p>Three lines do the real work:</p>
+        <ul>
+          <li><code>AddMcpServer()</code> registers the MCP server services.</li>
+          <li>
+            <code>WithStdioServerTransport()</code> says the client will talk to
+            this process through standard input/output.
+          </li>
+          <li>
+            <code>WithToolsFromAssembly()</code> scans your project for tool
+            classes and registers them automatically.
+          </li>
+        </ul>
+        <p>
+          One detail matters here: because MCP messages travel over stdout, your
+          logs must go to stderr. If you print normal console logs to stdout,
+          you can corrupt the protocol messages. This is a small thing that
+          wastes a lot of debugging time if you miss it.
+        </p>
+
+        <h2>Step 3: Add the calculator tools</h2>
+        <p>Create a new file, <code>CalculatorTools.cs</code>:</p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="calculator-tools-code"
+            aria-label="Copy C# sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="calculator-tools-code"><span class="code-keyword">using</span> <span class="code-type">System.ComponentModel</span>;
+<span class="code-keyword">using</span> <span class="code-type">ModelContextProtocol.Server</span>;
+
+<span class="code-attribute">[McpServerToolType]</span>
+<span class="code-keyword">public static class</span> <span class="code-type">CalculatorTools</span>
+{
+<span class="code-attribute">[McpServerTool, Description</span>(<span class="code-string">"Add two numbers and return the sum. Use this when the user asks to add numbers or find a total."</span>)]
+<span class="code-keyword">public static double</span> Add(
+<span class="code-attribute">[Description</span>(<span class="code-string">"The first number"</span>)] <span class="code-keyword">double</span> a,
+<span class="code-attribute">[Description</span>(<span class="code-string">"The second number"</span>)] <span class="code-keyword">double</span> b)
+{
+<span class="code-keyword">return</span> a + b;
+}
+
+<span class="code-attribute">[McpServerTool, Description</span>(<span class="code-string">"Subtract the second number from the first and return the difference. Use this when the user asks to subtract or find how much more one number is than another."</span>)]
+<span class="code-keyword">public static double</span> Subtract(
+<span class="code-attribute">[Description</span>(<span class="code-string">"The number to subtract from"</span>)] <span class="code-keyword">double</span> a,
+<span class="code-attribute">[Description</span>(<span class="code-string">"The number to subtract"</span>)] <span class="code-keyword">double</span> b)
+{
+<span class="code-keyword">return</span> a - b;
+}
+
+<span class="code-attribute">[McpServerTool, Description</span>(<span class="code-string">"Multiply two numbers and return the product. Use this when the user asks to multiply numbers."</span>)]
+<span class="code-keyword">public static double</span> Multiply(
+<span class="code-attribute">[Description</span>(<span class="code-string">"The first number"</span>)] <span class="code-keyword">double</span> a,
+<span class="code-attribute">[Description</span>(<span class="code-string">"The second number"</span>)] <span class="code-keyword">double</span> b)
+{
+<span class="code-keyword">return</span> a * b;
+}
+
+<span class="code-attribute">[McpServerTool, Description</span>(<span class="code-string">"Divide the first number by the second and return the result. Use this when the user asks to divide numbers or split a value into equal parts."</span>)]
+<span class="code-keyword">public static double</span> Divide(
+<span class="code-attribute">[Description</span>(<span class="code-string">"The number to be divided"</span>)] <span class="code-keyword">double</span> a,
+<span class="code-attribute">[Description</span>(<span class="code-string">"The number to divide by. Must not be zero."</span>)] <span class="code-keyword">double</span> b)
+{
+<span class="code-keyword">if</span> (b == 0)
+{
+<span class="code-keyword">throw new</span> <span class="code-type">ArgumentException</span>(<span class="code-string">"Cannot divide by zero."</span>, <span class="code-keyword">nameof</span>(b));
+}
+
+<span class="code-keyword">return</span> a / b;
+}
+}</code></pre>
+        </div>
+        <p>Only two attributes matter in this first project:</p>
+        <ul>
+          <li>
+            <code>[McpServerToolType]</code> on the class says: this class
+            contains MCP tools.
+          </li>
+          <li>
+            <code>[McpServerTool]</code> on a method says: expose this method as
+            a tool the AI can call.
+          </li>
+        </ul>
+        <p>
+          The method name becomes the tool name, and the parameter types become
+          the tool's input schema. You do not write JSON schemas by hand; the
+          SDK builds them from your C# code.
+        </p>
+
+        <h2>
+          Step 4: Understand [Description] — it is for the AI, not the compiler
+        </h2>
+        <p>
+          This was the part I understood last, and it is one of the most
+          important parts.
+        </p>
+        <p>
+          <code>[Description]</code> text is not documentation for other
+          developers. It is instruction for the AI model. When a user asks a
+          question, the model reads your tool descriptions and decides which
+          tool to call and what values to pass.
+        </p>
+        <p>Compare these two descriptions:</p>
+        <ul>
+          <li>Weak: <code>"Adds numbers."</code></li>
+          <li>
+            Better:
+            <code>"Add two numbers and return the sum. Use this when the user asks to add numbers or find a total."</code>
+          </li>
+        </ul>
+        <p>
+          The second one tells the model <strong>what</strong> the tool does and
+          <strong>when</strong> to use it. Clear descriptions mean fewer wrong
+          tool calls. In a real project — order status, support tickets,
+          payments — a vague description can make the AI call the wrong tool
+          with real customer data. Treat descriptions like part of your API
+          contract, because for the AI, they are.
+        </p>
+        <p>
+          Also add <code>[Description]</code> to every parameter. The model
+          needs to know which number is which, especially for subtract and
+          divide, where order matters.
+        </p>
+
+        <h2>Step 5: Test the server with MCP Inspector</h2>
+        <p>First, make sure the project builds:</p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="build-code"
+            aria-label="Copy bash sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="build-code">dotnet build</code></pre>
+        </div>
+        <p>
+          Then test the server before connecting a full AI application. The
+          easiest way is <strong>MCP Inspector</strong>, the official debugging
+          tool for MCP servers. Think of Inspector as a test MCP client with a
+          visual interface: it connects to your server exactly like a real
+          client would, but you control every step manually. There is no AI
+          model involved, so if something fails, you know the problem is in
+          your server or connection — not in the model's tool choice.
+        </p>
+        <h3>How to open MCP Inspector</h3>
+        <p>You need Node.js installed. From a terminal, run:</p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="inspector-code"
+            aria-label="Copy bash sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="inspector-code">npx @modelcontextprotocol/inspector</code></pre>
+        </div>
+        <p>
+          Inspector starts a local web interface and prints a URL. Open that
+          URL in your browser. Then configure the connection:
+        </p>
+        <ul>
+          <li><strong>Transport type:</strong> STDIO</li>
+          <li><strong>Command:</strong> <code>dotnet</code></li>
+          <li>
+            <strong>Arguments:</strong>
+            <code>run --project &lt;path-to-CalculatorMcpServer&gt;</code>
+          </li>
+        </ul>
+        <p>
+          Replace the path with the real path of your server project on your
+          machine. Click <strong>Connect</strong>. Inspector starts your server
+          process and completes the MCP handshake.
+        </p>
+        <h3>What to check in Inspector</h3>
+        <ol>
+          <li>
+            <strong>Connection succeeds.</strong> If it fails, read the error
+            first. Common causes: wrong project path, the project does not
+            build, or something in your server prints normal logs to stdout and
+            corrupts the protocol messages.
+          </li>
+          <li>
+            <strong>Open the Tools tab and list tools.</strong> You should see
+            four tools: <code>add</code>, <code>subtract</code>,
+            <code>multiply</code>, and <code>divide</code>.
+          </li>
+          <li>
+            <strong>Read each tool's description and parameters.</strong> This
+            is exactly what the AI model will see. If a description confuses
+            you, it will confuse the model too. Fix descriptions here, before
+            connecting a real AI.
+          </li>
+          <li>
+            <strong>Call <code>add</code> with a = 10 and b = 5.</strong> You
+            should get <code>15</code> back.
+          </li>
+          <li>
+            <strong>Call <code>divide</code> with a = 10 and b = 0.</strong>
+            You should see your divide-by-zero error returned cleanly, not a
+            server crash.
+          </li>
+          <li>
+            <strong>Check the other tabs.</strong> Resources and Prompts will be
+            empty in this project because we only built tools. That is
+            expected; Part 3 adds them.
+          </li>
+        </ol>
+        <figure class="article-figure">
+          <img
+            src="./images/mcp-inspector-calculator-tools.png"
+            alt="Illustration of MCP Inspector connected to the calculator server, showing the four tools"
+          />
+          <figcaption>
+            Figure 2: Illustration of MCP Inspector connected to
+            CalculatorMcpServer. The Tools tab lists add, subtract, multiply,
+            and divide with their descriptions and parameters, ready to call
+            manually.
+          </figcaption>
+        </figure>
+        <p>
+          Testing this way separates two questions that are easy to mix up: "Is
+          my server correct?" and "Is the AI choosing the right tool?" Answer
+          the first question with Inspector. Only then connect a real AI client.
+        </p>
+
+        <h2>Step 6: Write your own MCP client in C#</h2>
+        <p>
+          Copilot and Cursor already contain an MCP client, but writing a small
+          client yourself makes the protocol clear. This is the second half of
+          the demo I built: a C# client that starts the server, lists its tools,
+          and calls one.
+        </p>
+        <p>Create a second console project:</p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="create-client-code"
+            aria-label="Copy bash sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="create-client-code">dotnet new console -n CalculatorMcpClient
+cd CalculatorMcpClient
+dotnet add package ModelContextProtocol</code></pre>
+        </div>
+        <p>Replace its <code>Program.cs</code> with:</p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="client-code"
+            aria-label="Copy C# sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="client-code"><span class="code-keyword">using</span> <span class="code-type">ModelContextProtocol.Client</span>;
+<span class="code-keyword">using</span> <span class="code-type">ModelContextProtocol.Protocol</span>;
+
+<span class="code-keyword">var</span> clientTransport = <span class="code-keyword">new</span> <span class="code-type">StdioClientTransport</span>(<span class="code-keyword">new</span> <span class="code-type">StdioClientTransportOptions</span>
+{
+Name = <span class="code-string">"Calculator"</span>,
+Command = <span class="code-string">"dotnet"</span>,
+Arguments = [<span class="code-string">"run"</span>, <span class="code-string">"--project"</span>, <span class="code-string">"&lt;path-to-CalculatorMcpServer&gt;"</span>]
+});
+
+<span class="code-keyword">await using var</span> client = <span class="code-keyword">await</span> <span class="code-type">McpClient</span>.CreateAsync(clientTransport);
+
+<span class="code-comment">// Discover the tools the server exposes.</span>
+<span class="code-keyword">foreach</span> (<span class="code-keyword">var</span> tool <span class="code-keyword">in await</span> client.ListToolsAsync())
+{
+Console.WriteLine(<span class="code-string">$"{tool.Name} ({tool.Description})"</span>);
+}
+
+<span class="code-comment">// Call the add tool with a = 10 and b = 5.</span>
+<span class="code-keyword">var</span> result = <span class="code-keyword">await</span> client.CallToolAsync(
+<span class="code-string">"add"</span>,
+<span class="code-keyword">new</span> <span class="code-type">Dictionary</span>&lt;<span class="code-keyword">string</span>, <span class="code-keyword">object</span>?&gt; { [<span class="code-string">"a"</span>] = 10, [<span class="code-string">"b"</span>] = 5 },
+cancellationToken: <span class="code-type">CancellationToken</span>.None);
+
+Console.WriteLine(result.Content.OfType&lt;<span class="code-type">TextContentBlock</span>&gt;().First().Text);</code></pre>
+        </div>
+        <p>
+          Replace <code>&lt;path-to-CalculatorMcpServer&gt;</code> with the real
+          path of your server project. Run the client:
+        </p>
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="run-client-code"
+            aria-label="Copy bash sample"
+          >
+            Copy code
+          </button>
+          <pre class="code-block"><code id="run-client-code">dotnet run</code></pre>
+        </div>
+        <p>
+          You should see the four tools listed with their descriptions,
+          followed by the result <code>15</code>.
+        </p>
+        <h3>What just happened?</h3>
+        <ul>
+          <li>
+            <code>StdioClientTransport</code> tells the client how to start the
+            server: run <code>dotnet run --project ...</code> as a child process
+            and talk to it over standard input/output.
+          </li>
+          <li>
+            <code>McpClient.CreateAsync</code> connects and completes the MCP
+            handshake. This live connection is the client session.
+          </li>
+          <li>
+            <code>ListToolsAsync()</code> asks the server for its tools. This is
+            discovery — the client did not hardcode the calculator methods.
+          </li>
+          <li>
+            <code>CallToolAsync("add", ...)</code> sends a tool call with named
+            arguments. The server runs your C# <code>Add</code> method and
+            returns the result as content blocks.
+          </li>
+          <li>
+            The result comes back as content, here a
+            <code>TextContentBlock</code> containing <code>15</code>.
+          </li>
+        </ul>
+        <p>
+          Notice what the client does <strong>not</strong> know: it has no
+          reference to <code>CalculatorTools</code>, no calculator logic, and
+          no idea the server is written in C#. It only knows the protocol. That
+          is why the same client could connect to a server written in Python or
+          TypeScript, and why Copilot or Cursor can connect to your C# server
+          without any special code.
+        </p>
+        <p>
+          In this demo, our code calls <code>add</code> directly. In a real AI
+          application, the model makes that decision: the client gives the
+          discovered tools to the model, the model reads the descriptions,
+          chooses a tool, and the client executes the call. Connecting the
+          client to an LLM with a tool-calling loop is a later step in this
+          series.
+        </p>
+
+        <h2>Step 7: Connect a real AI host</h2>
+        <p>
+          Once Inspector and your own client both work, connect the server to a
+          real host such as Copilot in VS Code or Cursor. The host starts your
+          server, discovers the four tools, and gives them to the AI model. Then
+          a prompt like this should make the model call your tools instead of
+          doing the maths itself:
+        </p>
+        <blockquote class="takeaway">
+          Use the calculator tools to add 128 and 256, then divide the result by
+          4.
+        </blockquote>
+        <p>
+          Watch which tools get called, and in what order. That moment — the
+          model discovering and calling your C# methods — is when MCP stops
+          being theory.
+        </p>
+        <p>
+          Connecting to Cursor and Copilot properly deserves its own post, so
+          that is coming in Part 4 of this series.
+        </p>
+
+        <h2>What I learned from this small demo</h2>
+        <ul>
+          <li>
+            An MCP server is just a normal C# program. The SDK handles the
+            protocol; you write ordinary methods.
+          </li>
+          <li>
+            Attributes replace manual registration.
+            <code>[McpServerToolType]</code> plus
+            <code>[McpServerTool]</code> plus
+            <code>WithToolsFromAssembly()</code> is the whole wiring.
+          </li>
+          <li>
+            <code>[Description]</code> is part of the product, not a comment.
+            It decides whether the AI calls the right tool.
+          </li>
+          <li>
+            Logs must go to stderr for stdio servers, because stdout carries
+            protocol messages.
+          </li>
+          <li>
+            Test with MCP Inspector first. Do not debug your server and the AI's
+            tool choices at the same time.
+          </li>
+          <li>
+            The client discovers tools at runtime with
+            <code>ListToolsAsync()</code>; it never references your server
+            classes. That separation is the whole point of the protocol.
+          </li>
+        </ul>
+        <p>
+          And the honest part, same as Part 1: four maths methods do not need an
+          MCP server in production. This demo is for learning the protocol
+          safely. The value appears when the tools wrap a real API or database
+          that many AI applications need to use.
+        </p>
+
+        <h2>What is next</h2>
+        <p>
+          In Part 3, I will go deeper into the three things an MCP server can
+          expose — <strong>Tools, Resources, and Prompts</strong> — and when to
+          use each one in C#. My calculator only has tools. A real server
+          usually needs all three.
+        </p>
+        <p>
+          If you are a .NET developer learning AI engineering, build this small
+          server first, then follow along.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer container">
+      <a
+        class="nav-brand"
+        href="../index.html#home"
+        aria-label="Bhargav Patel, home"
+      >
+        <span class="brand-mark">BP.</span>
+        <span class="brand-name">Bhargav Patel</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="../index.html#home">Home</a>
+        <a class="footer-link" href="./index.html">Blog</a>
+        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download
+          >Resume</a
+        >
+        <a class="footer-link" href="../index.html#contact">Contact</a>
+      </nav>
+    </footer>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

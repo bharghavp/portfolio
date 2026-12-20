@@ -66,6 +66,8 @@
         font-size: 0.84rem;
       }
       .post-list {
+        display: grid;
+        gap: 1rem;
         margin-top: 2rem;
       }
       .post-card {
@@ -233,7 +235,7 @@
       <h1>Blog</h1>
       <p class="intro">Notes on MCP, .NET development, and AI engineering.</p>
       <section class="post-list" aria-label="Blog posts">
-        <article class="post-card post-card-featured">
+        <article class="post-card">
           <a href="./mcp-vs-api-dotnet.html">
             <div class="post-card-meta">
               <p class="post-series">MCP for .NET Developers · Part 1</p>
@@ -249,6 +251,21 @@
               enough.
             </p>
             <span class="post-read-time">20 December 2026 · 5 min read</span>
+          </a>
+        </article>
+        <article class="post-card">
+          <a href="./building-first-mcp-server-csharp.html">
+            <div class="post-card-meta">
+              <p class="post-series">MCP for .NET Developers · Part 2</p>
+            </div>
+            <h2>Building Your First MCP Server in C# (Step by Step)</h2>
+            <p class="post-description">
+              Build your first MCP server in C# step by step: understand host,
+              MCP client and MCP server, add calculator tools with McpServerTool
+              and Description attributes, test with MCP Inspector, and call
+              tools from your own C# MCP client.
+            </p>
+            <span class="post-read-time">20 December 2026 · 10 min read</span>
           </a>
         </article>
       </section>
