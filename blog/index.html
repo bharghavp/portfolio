@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog | Bhargav Patel</title>
+    <meta
+      name="description"
+      content="Engineering notes from Bhargav Patel, including MCP for .NET Developers."
+    />
+    <meta name="theme-color" content="#050508" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Geist+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050508;
+        --surface: #0f0f15;
+        --text: #e8e8f0;
+        --muted: #9a9aaa;
+        --line: #282833;
+        --accent: #d4af37;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Geist Mono", monospace;
+        font-weight: 300;
+        line-height: 1.7;
+      }
+      a {
+        color: inherit;
+      }
+      .container {
+        width: min(920px, calc(100% - 3rem));
+        margin: 0 auto;
+      }
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.4rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        color: var(--text);
+        font-family: "EB Garamond", serif;
+        font-size: 1.3rem;
+        text-decoration: none;
+      }
+      .site-header nav a,
+      .back-link {
+        color: var(--muted);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .site-header nav a:hover,
+      .back-link:hover {
+        color: var(--accent);
+      }
+      main {
+        padding: 4.5rem 0 2rem;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0.5rem 0 0.8rem;
+        font-family: "EB Garamond", serif;
+        font-size: 3.4rem;
+        font-weight: 400;
+        line-height: 1.05;
+      }
+      .intro {
+        max-width: 620px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .post-list {
+        margin-top: 3.5rem;
+        border-top: 1px solid var(--line);
+      }
+      .post-card {
+        padding: 1.6rem 1.25rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .post-card:hover {
+        border-color: rgba(212, 175, 55, 0.45);
+        transform: translateY(-2px);
+      }
+      .post-card a {
+        text-decoration: none;
+      }
+      .post-series {
+        margin: 0 0 0.55rem;
+        color: var(--accent);
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      h2 {
+        margin: 0 0 0.6rem;
+        font-family: "EB Garamond", serif;
+        font-size: 1.7rem;
+        font-weight: 400;
+        line-height: 1.25;
+      }
+      .post-description {
+        max-width: 700px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+      .post-read-time {
+        display: inline-block;
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem 0 2rem;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 600px) {
+        .container {
+          width: calc(100% - 2.5rem);
+        }
+        main {
+          padding-top: 3.5rem;
+        }
+        h1 {
+          font-size: 2.8rem;
+        }
+        h2 {
+          font-size: 1.45rem;
+        }
+        .post-card {
+          padding: 1.35rem 0.9rem;
+        }
+        footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <a class="brand" href="../index.html">Bhargav Patel</a>
+        <nav aria-label="Main navigation">
+          <a class="back-link" href="../index.html">Portfolio</a>
+        </nav>
+      </header>
+      <main>
+        <p class="eyebrow">Engineering field notes</p>
+        <h1>Blog</h1>
+        <p class="intro">Notes on MCP, .NET development, and AI engineering.</p>
+        <section class="post-list" aria-label="Blog posts">
+          <article class="post-card">
+            <a href="./mcp-vs-api-dotnet.html">
+              <p class="post-series">MCP for .NET Developers · Part 1</p>
+              <h2>
+                MCP vs API: Why Do We Need an MCP Server If We Already Have an
+                API?
+              </h2>
+              <p class="post-description">
+                MCP vs API for .NET developers: why an MCP server helps when
+                multiple AI apps need the same system, and when a plain API is
+                enough.
+              </p>
+              <span class="post-read-time">5 min read</span>
+            </a>
+          </article>
+        </section>
+      </main>
+      <footer>
+        <span class="post-read-time">Bhargav Patel</span>
+        <a class="back-link" href="../index.html">Return to portfolio ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
