@@ -32,7 +32,7 @@
       href="https://bhargavpatel.dev/blog/mcp-vs-api-dotnet.html"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Geist+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -40,7 +40,7 @@
         --bg: #050508;
         --surface: #0f0f15;
         --text: #e8e8f0;
-        --muted: #9a9aaa;
+        --muted: #b6c0d0;
         --line: #282833;
         --accent: #d4af37;
       }
@@ -57,9 +57,9 @@
         min-height: 100vh;
         background: var(--bg);
         color: var(--text);
-        font-family: "Geist Mono", monospace;
-        font-weight: 300;
-        line-height: 1.75;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
       }
       a {
         color: inherit;
@@ -68,38 +68,8 @@
         width: min(1120px, calc(100% - 3rem));
         margin: 0 auto;
       }
-      .site-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 1.4rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .brand {
-        color: var(--text);
-        font-family: "EB Garamond", serif;
-        font-size: 1.3rem;
-        text-decoration: none;
-      }
-      .site-nav {
-        display: flex;
-        gap: 1.2rem;
-      }
-      .site-nav a,
-      .back-link {
-        color: var(--muted);
-        font-size: 0.66rem;
-        letter-spacing: 0.08em;
-        text-decoration: none;
-        text-transform: uppercase;
-      }
-      .site-nav a:hover,
-      .back-link:hover {
-        color: var(--accent);
-      }
       main {
-        padding: 3.8rem 0 2rem;
+        padding: 2.8rem 0 1rem;
       }
       .series-label {
         color: var(--accent);
@@ -110,8 +80,8 @@
       h1,
       h2,
       h3 {
-        font-family: "EB Garamond", serif;
-        font-weight: 400;
+        font-family: var(--font-display);
+        font-weight: 600;
         line-height: 1.25;
       }
       h1 {
@@ -135,16 +105,17 @@
       .post-content {
         max-width: 960px;
         margin: 2rem auto 0;
-        color: var(--muted);
-        font-size: 0.88rem;
+        color: var(--text);
+        font-size: 1rem;
+        line-height: 1.8;
       }
       .post-content h2 {
-        margin: 2.6rem 0 0.8rem;
+        margin: 2rem 0 0.7rem;
         color: var(--text);
         font-size: 1.8rem;
       }
       .post-content h3 {
-        margin: 1.7rem 0 0.6rem;
+        margin: 1.35rem 0 0.55rem;
         color: var(--text);
         font-size: 1.35rem;
       }
@@ -195,18 +166,61 @@
         text-align: center;
       }
       .code-block {
+        display: block;
         overflow-x: auto;
-        margin: 1.2rem 0;
-        padding: 1rem;
+        margin: 0;
+        padding: 1.1rem;
         border: 1px solid var(--line);
         background: var(--surface);
         color: var(--text);
         font-family: "Geist Mono", monospace;
-        font-size: 0.65rem;
+        font-size: 0.78rem;
         line-height: 1.8;
         white-space: pre;
         overflow-wrap: normal;
         tab-size: 4;
+      }
+      .code-sample {
+        position: relative;
+        margin: 1.2rem 0;
+      }
+      .code-block code {
+        font: inherit;
+      }
+      .code-keyword {
+        color: #82b7ff;
+      }
+      .code-type {
+        color: #8fd4df;
+      }
+      .code-attribute {
+        color: #b89bff;
+      }
+      .code-string {
+        color: #e8ca76;
+      }
+      .copy-code {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.55rem;
+        z-index: 1;
+        min-height: 2rem;
+        padding: 0.35rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #17171e;
+        color: var(--text);
+        font:
+          500 0.7rem "Inter",
+          sans-serif;
+        cursor: pointer;
+      }
+      .copy-code:hover {
+        border-color: var(--accent);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
       }
       .takeaway {
         margin: 1rem 0;
@@ -229,10 +243,6 @@
         .container {
           width: calc(100% - 2.5rem);
         }
-        .code-block {
-          white-space: pre-wrap;
-          overflow-wrap: anywhere;
-        }
         main {
           padding-top: 3rem;
         }
@@ -240,7 +250,7 @@
           font-size: 2.25rem;
         }
         .post-content {
-          font-size: 0.82rem;
+          font-size: 0.94rem;
         }
         .post-content h2 {
           font-size: 1.55rem;
@@ -265,27 +275,41 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <div class="container">
-      <header class="site-header">
-        <a class="brand" href="../index.html">Bhargav Patel</a>
-        <nav class="site-nav" aria-label="Article navigation">
-          <a href="./index.html">All posts</a>
-          <a href="../index.html">Portfolio</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+          <span class="brand-mark">BP.</span>
+          <span class="brand-name">Bhargav Patel</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html#home">Home</a>
+          <a class="nav-link" href="./index.html">Blog</a>
+          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+          <a class="nav-link" href="../index.html#contact">Contact</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <main>
+    <main class="container" id="main-content">
         <p class="series-label">MCP for .NET Developers · Part 1</p>
         <h1>
           MCP vs API: Why Do We Need an MCP Server If We Already Have an API?
         </h1>
-        <!-- TODO: Add the publish date before publishing. -->
         <!-- TODO: Verify the estimated reading time before publishing. -->
         <div class="post-meta">
           <span>By <strong>Bhargav Patel</strong></span>
-          <span>Published: <time>TODO: add publish date</time></span>
+          <span
+            >Published:
+            <time datetime="2026-12-20">20 December 2026</time></span
+          >
           <span>Reading time: <strong>5 min read</strong></span>
         </div>
 
@@ -409,20 +433,32 @@
             <code>[Description]</code> to explain the tool to the AI:
           </p>
           <!-- TODO: Replace the code sample with code from your own demo if you prefer. -->
-          <pre class="code-block"><code>using System.ComponentModel;
-      using ModelContextProtocol.Server;
+          <div class="code-sample">
+            <button
+              class="copy-code"
+              type="button"
+              data-copy-target="order-tools-code"
+              aria-label="Copy C# sample"
+            >
+              Copy code
+            </button>
+            <pre
+              class="code-block"
+            ><code id="order-tools-code"><span class="code-keyword">using</span> <span class="code-type">System.ComponentModel</span>;
+<span class="code-keyword">using</span> <span class="code-type">ModelContextProtocol.Server</span>;
 
-      [McpServerToolType]
-      public static class OrderTools
-      {
-        [McpServerTool]
-        [Description("Get the current status of an order by its order ID. Use this when the user asks where their order is.")]
-        public static string GetOrderStatus(
-          [Description("The numeric order ID, for example 1024")] int orderId)
-        {
-          return $"Order {orderId} is shipped.";
-        }
-      }</code></pre>
+<span class="code-attribute">[McpServerToolType]</span>
+<span class="code-keyword">public static class</span> <span class="code-type">OrderTools</span>
+{
+    <span class="code-attribute">[McpServerTool]</span>
+    <span class="code-attribute">[Description]</span>(<span class="code-string">"Get the current status of an order by its order ID. Use this when the user asks where their order is."</span>)
+    <span class="code-keyword">public static string</span> GetOrderStatus(
+        <span class="code-attribute">[Description]</span>(<span class="code-string">"The numeric order ID, for example 1024"</span>) <span class="code-keyword">int</span> orderId)
+    {
+        <span class="code-keyword">return</span> <span class="code-string">$"Order {orderId} is shipped."</span>;
+    }
+}</code></pre>
+          </div>
           <p>
             The <code>[Description]</code> text is not for the compiler — it is
             instructions for the AI model. The model reads it to decide when to
@@ -500,12 +536,20 @@
             with me.
           </p>
         </article>
-      </main>
+    </main>
 
-      <footer class="post-footer">
-        <a class="back-link" href="./index.html">← All posts</a>
-        <a class="back-link" href="../index.html">Portfolio ↑</a>
-      </footer>
-    </div>
+    <footer class="site-footer container">
+      <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+        <span class="brand-mark">BP.</span>
+        <span class="brand-name">Bhargav Patel</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="../index.html#home">Home</a>
+        <a class="footer-link" href="./index.html">Blog</a>
+        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+        <a class="footer-link" href="../index.html#contact">Contact</a>
+      </nav>
+    </footer>
+    <script src="../script.js" defer></script>
   </body>
 </html>

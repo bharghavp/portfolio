@@ -126,7 +126,7 @@
         --bg-elevated: #0d0d12;
         --bg-card: #0f0f15;
         --text: #e8e8f0;
-        --muted: #5a5a72;
+        --muted: #a6afc0;
         --line: #1a1a26;
         --accent: #d4af37;
         --accent-dim: rgba(212, 175, 55, 0.08);
@@ -609,7 +609,7 @@
       }
 
       section {
-        margin-bottom: 9rem;
+        margin-bottom: 5rem;
         scroll-margin-top: 100px;
       }
 
@@ -617,7 +617,7 @@
         display: flex;
         align-items: center;
         gap: 1rem;
-        margin-bottom: 3.5rem;
+        margin-bottom: 2rem;
       }
       .section-number {
         font-size: 0.68rem;
@@ -720,7 +720,7 @@
         background: var(--bg-card);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: 1.8rem;
+        padding: 1.45rem;
         text-align: center;
         transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         position: relative;
@@ -779,7 +779,7 @@
         background: var(--bg-card);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: 1.8rem;
+        padding: 1.45rem;
         transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         position: relative;
         overflow: hidden;
@@ -838,16 +838,16 @@
         background: var(--blue);
       }
       .skill-card[data-category="architecture"]::before {
-        background: var(--purple);
+        background: var(--accent);
       }
       .skill-card[data-category="architecture"]::after {
-        background: var(--purple);
+        background: var(--accent);
       }
       .skill-card[data-category="mcp"]::before {
-        background: var(--green);
+        background: var(--purple);
       }
       .skill-card[data-category="mcp"]::after {
-        background: var(--green);
+        background: var(--purple);
       }
       .skill-card[data-category="llm"]::before {
         background: var(--blue);
@@ -903,12 +903,12 @@
         box-shadow: 0 0 8px var(--blue);
       }
       .skill-card[data-category="architecture"] .skill-icon {
-        background: var(--purple);
-        box-shadow: 0 0 8px var(--purple);
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
       }
       .skill-card[data-category="mcp"] .skill-icon {
-        background: var(--green);
-        box-shadow: 0 0 8px var(--green);
+        background: var(--purple);
+        box-shadow: 0 0 8px var(--purple);
       }
       .skill-card[data-category="llm"] .skill-icon {
         background: var(--blue);
@@ -980,7 +980,7 @@
         background: var(--bg-card);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: 2rem;
+        padding: 1.55rem;
         transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         position: relative;
         overflow: hidden;
@@ -1030,7 +1030,7 @@
         font-size: 0.88rem;
         line-height: 1.9;
         /* max-width: 500px; */
-        margin-bottom: 2.5rem;
+        margin-bottom: 1.5rem;
       }
       .contact-grid {
         display: grid;
@@ -1041,7 +1041,7 @@
         background: var(--bg-card);
         border: 1px solid var(--line);
         border-radius: 10px;
-        padding: 1.5rem 1.8rem;
+        padding: 1.25rem 1.4rem;
         text-decoration: none;
         color: var(--text);
         transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -1280,14 +1280,9 @@
           aria-label="Main navigation"
         >
           <a class="nav-link" href="#home">Home</a>
-          <a class="nav-link" href="#about">About</a>
-          <a class="nav-link" href="#value">What I Bring</a>
-          <a class="nav-link" href="#skills">Skills</a>
           <a class="nav-link" href="./blog/index.html">Blog</a>
+          <a class="nav-link" href="./Bhargav-Patel-Resume.pdf" download>Resume</a>
           <a class="nav-link" href="#contact">Contact</a>
-          <a class="nav-cta" href="#contact"
-            >Let's Talk <span aria-hidden="true">↗</span></a
-          >
         </nav>
       </div>
     </header>
@@ -1734,26 +1729,17 @@ Angular · React · TypeScript
     </main>
 
     <!-- FOOTER -->
-    <footer class="container reveal">
-      <span class="footer-name">Bhargav Patel</span>
-      <div class="footer-links">
-        <a
-          href="https://www.linkedin.com/in/bhargavpatel-dev/"
-          target="_blank"
-          class="footer-link"
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-            />
-          </svg>
-          LinkedIn
-        </a>
-        <a href="./Bhargav-Patel-Resume.pdf" download class="footer-link"
-          >↓ Resume</a
-        >
-      </div>
-      <a href="#" class="back-to-top">↑ Top</a>
+    <footer class="site-footer reveal">
+      <a class="nav-brand" href="#home" aria-label="Bhargav Patel, home">
+        <span class="brand-mark">BP.</span>
+        <span class="brand-name">Bhargav Patel</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="#home">Home</a>
+        <a class="footer-link" href="./blog/index.html">Blog</a>
+        <a class="footer-link" href="./Bhargav-Patel-Resume.pdf" download>Resume</a>
+        <a class="footer-link" href="#contact">Contact</a>
+      </nav>
     </footer>
     <script src="./script.js" defer></script>
   </body>

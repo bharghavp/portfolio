@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#050508" />
     <link
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Geist+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -18,7 +18,7 @@
         --bg: #050508;
         --surface: #0f0f15;
         --text: #e8e8f0;
-        --muted: #9a9aaa;
+        --muted: #b6c0d0;
         --line: #282833;
         --accent: #d4af37;
       }
@@ -32,8 +32,8 @@
         min-height: 100vh;
         background: var(--bg);
         color: var(--text);
-        font-family: "Geist Mono", monospace;
-        font-weight: 300;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
         line-height: 1.7;
       }
       a {
@@ -43,34 +43,8 @@
         width: min(1120px, calc(100% - 3rem));
         margin: 0 auto;
       }
-      .site-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 1.4rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .brand {
-        color: var(--text);
-        font-family: "EB Garamond", serif;
-        font-size: 1.3rem;
-        text-decoration: none;
-      }
-      .site-header nav a,
-      .back-link {
-        color: var(--muted);
-        font-size: 0.68rem;
-        letter-spacing: 0.08em;
-        text-decoration: none;
-        text-transform: uppercase;
-      }
-      .site-header nav a:hover,
-      .back-link:hover {
-        color: var(--accent);
-      }
       main {
-        padding: 4.5rem 0 2rem;
+        padding: 3rem 0 1rem;
       }
       .eyebrow {
         color: var(--accent);
@@ -80,10 +54,10 @@
       }
       h1 {
         margin: 0.5rem 0 0.8rem;
-        font-family: "EB Garamond", serif;
-        font-size: 3.4rem;
-        font-weight: 400;
-        line-height: 1.05;
+        font-family: var(--font-display);
+        font-size: 3rem;
+        font-weight: 600;
+        line-height: 1.1;
       }
       .intro {
         max-width: 620px;
@@ -92,97 +66,158 @@
         font-size: 0.84rem;
       }
       .post-list {
-        margin-top: 3.5rem;
-        border-top: 1px solid var(--line);
+        margin-top: 2rem;
       }
       .post-card {
-        padding: 1.6rem 1.25rem;
-        border-bottom: 1px solid var(--line);
+        padding: 1.2rem 1.3rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
         background: var(--surface);
         transition:
           border-color 0.2s,
           transform 0.2s;
+      }
+      .post-card-featured {
+        border-color: rgba(212, 175, 55, 0.42);
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), var(--surface) 44%);
       }
       .post-card:hover {
         border-color: rgba(212, 175, 55, 0.45);
         transform: translateY(-2px);
       }
       .post-card a {
+        display: block;
         text-decoration: none;
       }
+      .post-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.55rem;
+      }
       .post-series {
-        margin: 0 0 0.55rem;
+        margin: 0;
         color: var(--accent);
         font-size: 0.62rem;
         letter-spacing: 0.1em;
         text-transform: uppercase;
       }
+      .post-badge {
+        padding: 0.2rem 0.45rem;
+        border: 1px solid rgba(212, 175, 55, 0.38);
+        border-radius: 4px;
+        color: var(--accent);
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
       h2 {
         margin: 0 0 0.6rem;
-        font-family: "EB Garamond", serif;
-        font-size: 1.7rem;
-        font-weight: 400;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
         line-height: 1.25;
       }
       .post-description {
         max-width: 700px;
         margin: 0;
         color: var(--muted);
-        font-size: 0.78rem;
+        font-size: 0.88rem;
       }
       .post-read-time {
         display: inline-block;
         margin-top: 1rem;
         color: var(--muted);
-        font-size: 0.62rem;
+        font-size: 0.72rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
-      footer {
+      .author-follow {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding: 1.5rem 0 2rem;
-        border-top: 1px solid var(--line);
+        gap: 1.5rem;
+        margin-top: 1.75rem;
+        padding: 1.2rem 1.3rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(15, 15, 21, 0.72);
+      }
+      .author-follow h2 {
+        margin: 0.1rem 0 0.3rem;
+        font-size: 1.1rem;
+      }
+      .author-follow p:last-child {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .author-follow a {
+        color: var(--accent);
+        font-size: 0.75rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .author-follow a:hover {
+        color: var(--text);
       }
       @media (max-width: 600px) {
         .container {
           width: calc(100% - 2.5rem);
         }
         main {
-          padding-top: 3.5rem;
+          padding-top: 2.5rem;
         }
         h1 {
-          font-size: 2.8rem;
+          font-size: 2.4rem;
         }
         h2 {
-          font-size: 1.45rem;
+          font-size: 1.2rem;
         }
         .post-card {
-          padding: 1.35rem 0.9rem;
+          padding: 1rem;
         }
-        footer {
+        .author-follow {
+          align-items: flex-start;
           flex-direction: column;
         }
       }
     </style>
+    <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <div class="container">
-      <header class="site-header">
-        <a class="brand" href="../index.html">Bhargav Patel</a>
-        <nav aria-label="Main navigation">
-          <a class="back-link" href="../index.html">Portfolio</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+          <span class="brand-mark">BP.</span>
+          <span class="brand-name">Bhargav Patel</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="../index.html#home">Home</a>
+          <a class="nav-link" href="./index.html">Blog</a>
+          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+          <a class="nav-link" href="../index.html#contact">Contact</a>
         </nav>
-      </header>
-      <main>
+      </div>
+    </header>
+    <main class="container" id="main-content">
         <p class="eyebrow">Engineering field notes</p>
         <h1>Blog</h1>
         <p class="intro">Notes on MCP, .NET development, and AI engineering.</p>
         <section class="post-list" aria-label="Blog posts">
-          <article class="post-card">
+          <article class="post-card post-card-featured">
             <a href="./mcp-vs-api-dotnet.html">
-              <p class="post-series">MCP for .NET Developers · Part 1</p>
+              <div class="post-card-meta">
+                <p class="post-series">MCP for .NET Developers · Part 1</p>
+                <span class="post-badge">Featured</span>
+              </div>
               <h2>
                 MCP vs API: Why Do We Need an MCP Server If We Already Have an
                 API?
@@ -192,15 +227,31 @@
                 multiple AI apps need the same system, and when a plain API is
                 enough.
               </p>
-              <span class="post-read-time">5 min read</span>
+              <span class="post-read-time">20 December 2026 · 5 min read</span>
             </a>
           </article>
         </section>
-      </main>
-      <footer>
-        <span class="post-read-time">Bhargav Patel</span>
-        <a class="back-link" href="../index.html">Return to portfolio ↑</a>
-      </footer>
-    </div>
+        <aside class="author-follow" aria-labelledby="author-follow-title">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2 id="author-follow-title">Bhargav Patel</h2>
+            <p>Senior .NET developer learning AI engineering in public.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/bhargavpatel-dev/" target="_blank" rel="noopener noreferrer">Follow on LinkedIn ↗</a>
+        </aside>
+    </main>
+    <footer class="site-footer container">
+      <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+        <span class="brand-mark">BP.</span>
+        <span class="brand-name">Bhargav Patel</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="../index.html#home">Home</a>
+        <a class="footer-link" href="./index.html">Blog</a>
+        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+        <a class="footer-link" href="../index.html#contact">Contact</a>
+      </nav>
+    </footer>
+    <script src="../script.js" defer></script>
   </body>
 </html>

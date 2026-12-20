@@ -80,3 +80,34 @@ if (progressBar) {
   );
   updateProgress();
 }
+
+document.querySelectorAll(".copy-code").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const code = document.getElementById(button.dataset.copyTarget);
+    if (!code) return;
+
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copied = true;
+    } catch {
+      const fallback = document.createElement("textarea");
+      fallback.value = code.textContent;
+      fallback.setAttribute("readonly", "");
+      fallback.style.position = "fixed";
+      fallback.style.opacity = "0";
+      document.body.append(fallback);
+      fallback.select();
+      copied = document.execCommand("copy");
+      fallback.remove();
+      button.focus();
+    }
+
+    const originalLabel = button.dataset.originalLabel || button.textContent;
+    button.dataset.originalLabel = originalLabel;
+    button.textContent = copied ? "Copied" : "Copy failed";
+    window.setTimeout(() => {
+      button.textContent = originalLabel;
+    }, 1600);
+  });
+});
