@@ -1,0 +1,17 @@
+# robots.txt for bhargavpatel-dev.netlify.app
+# Update domain to bhargavpatel.dev once live
+
+# Allow all crawlers (Google, Bing, LinkedIn, etc.)
+User-agent: *
+Allow: /
+
+# Block access to any private/admin paths (add more if needed)
+Disallow: /admin/
+Disallow: /private/
+
+# Sitemap location — this is the most important line
+Sitemap: https://bhargavpatel-dev.netlify.app/sitemap.xml
+
+# ---
+# Once bhargavpatel.dev is live, update the Sitemap line to:
+# Sitemap: https://bhargavpatel.dev/sitemap.xml

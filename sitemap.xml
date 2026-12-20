@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Main Portfolio Page -->
+  <url>
+    <loc>https://bhargavpatel-dev.netlify.app/</loc>
+    <lastmod>2026-02-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Section anchors — helps Google understand page structure -->
+  <url>
+    <loc>https://bhargavpatel-dev.netlify.app/#about</loc>
+    <lastmod>2026-02-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://bhargavpatel-dev.netlify.app/#value</loc>
+    <lastmod>2026-02-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bhargavpatel-dev.netlify.app/#skills</loc>
+    <lastmod>2026-02-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://bhargavpatel-dev.netlify.app/#contact</loc>
+    <lastmod>2026-02-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>
+
+<!-- 
+  HOW TO USE:
+  1. Place this file in your project's /public folder (or root, depending on your setup)
+  2. It should be accessible at: https://bhargavpatel-dev.netlify.app/sitemap.xml
+  3. Once bhargavpatel.dev is live, update all URLs from
+     "bhargavpatel-dev.netlify.app" to "bhargavpatel.dev"
+  4. Submit the sitemap URL in Google Search Console:
+     https://search.google.com/search-console
+-->
