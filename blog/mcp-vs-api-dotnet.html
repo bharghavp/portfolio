@@ -282,169 +282,180 @@
     <div class="bg-grid" aria-hidden="true"></div>
     <header class="site-header">
       <div class="nav-shell">
-        <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+        <a
+          class="nav-brand"
+          href="../index.html#home"
+          aria-label="Bhargav Patel, home"
+        >
           <span class="brand-mark">BP.</span>
           <span class="brand-name">Bhargav Patel</span>
         </a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <nav
+          class="nav-links"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
           <a class="nav-link" href="../index.html#home">Home</a>
           <a class="nav-link" href="./index.html">Blog</a>
-          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download
+            >Resume</a
+          >
           <a class="nav-link" href="../index.html#contact">Contact</a>
         </nav>
       </div>
     </header>
 
     <main class="container" id="main-content">
-        <p class="series-label">MCP for .NET Developers · Part 1</p>
-        <h1>
-          MCP vs API: Why Do We Need an MCP Server If We Already Have an API?
-        </h1>
-        <!-- TODO: Verify the estimated reading time before publishing. -->
-        <div class="post-meta">
-          <span>By <strong>Bhargav Patel</strong></span>
-          <span
-            >Published:
-            <time datetime="2026-12-20">20 December 2026</time></span
+      <p class="series-label">MCP for .NET Developers · Part 1</p>
+      <h1>
+        MCP vs API: Why Do We Need an MCP Server If We Already Have an API?
+      </h1>
+      <!-- TODO: Verify the estimated reading time before publishing. -->
+      <div class="post-meta">
+        <span>By <strong>Bhargav Patel</strong></span>
+        <span
+          >Published: <time datetime="2026-12-20">20 December 2026</time></span
+        >
+        <span>Reading time: <strong>5 min read</strong></span>
+      </div>
+
+      <article class="post-content">
+        <p>
+          I am a senior .NET developer learning AI engineering in public. This
+          week I built my first MCP demo in C# — an MCP client and an MCP server
+          with simple calculator tools: add, subtract, multiply, and divide.
+        </p>
+        <p>
+          Then I asked myself an honest question:
+          <em
+            >why did I need a separate MCP server at all? I could have written
+            the same methods in a class library and used them through dependency
+            injection, like we do with services and repositories. And if my
+            company already has an API, why not just use the API?</em
           >
-          <span>Reading time: <strong>5 min read</strong></span>
-        </div>
+        </p>
+        <p>
+          This post is the answer I worked out. If you are a .NET developer with
+          the same doubt, this will save you time.
+        </p>
 
-        <article class="post-content">
-          <p>
-            I am a senior .NET developer learning AI engineering in public. This
-            week I built my first MCP demo in C# — an MCP client and an MCP
-            server with simple calculator tools: add, subtract, multiply, and
-            divide.
-          </p>
-          <p>
-            Then I asked myself an honest question:
-            <em
-              >why did I need a separate MCP server at all? I could have written
-              the same methods in a class library and used them through
-              dependency injection, like we do with services and repositories.
-              And if my company already has an API, why not just use the
-              API?</em
-            >
-          </p>
-          <p>
-            This post is the answer I worked out. If you are a .NET developer
-            with the same doubt, this will save you time.
-          </p>
+        <h2>First, what is MCP?</h2>
+        <p>
+          MCP — Model Context Protocol — is a standard way for an AI application
+          to discover and use tools, data, and workflow templates from another
+          system.
+        </p>
+        <p>
+          Think of it like a standard plug. Without a standard, every AI
+          application needs custom integration code for every system it wants to
+          use. With MCP, a system publishes one MCP server, and any compatible
+          AI application — Cursor, Copilot, Claude, or your own app — can
+          connect, ask "what tools do you have?", read their descriptions, and
+          call the right one.
+        </p>
+        <h3>An MCP server exposes three things:</h3>
+        <ul>
+          <li>
+            <strong>Tools</strong> — actions the AI can call, like
+            <code>get_order_status</code>
+          </li>
+          <li>
+            <strong>Resources</strong> — data the AI can read, like a support
+            policy document
+          </li>
+          <li>
+            <strong>Prompts</strong> — ready-made workflows the user starts,
+            like "summarize this issue"
+          </li>
+        </ul>
 
-          <h2>First, what is MCP?</h2>
-          <p>
-            MCP — Model Context Protocol — is a standard way for an AI
-            application to discover and use tools, data, and workflow templates
-            from another system.
-          </p>
-          <p>
-            Think of it like a standard plug. Without a standard, every AI
-            application needs custom integration code for every system it wants
-            to use. With MCP, a system publishes one MCP server, and any
-            compatible AI application — Cursor, Copilot, Claude, or your own app
-            — can connect, ask "what tools do you have?", read their
-            descriptions, and call the right one.
-          </p>
-          <h3>An MCP server exposes three things:</h3>
-          <ul>
-            <li>
-              <strong>Tools</strong> — actions the AI can call, like
-              <code>get_order_status</code>
-            </li>
-            <li>
-              <strong>Resources</strong> — data the AI can read, like a support
-              policy document
-            </li>
-            <li>
-              <strong>Prompts</strong> — ready-made workflows the user starts,
-              like "summarize this issue"
-            </li>
-          </ul>
+        <h2>A real example: the Order API</h2>
+        <p>
+          Imagine your company has an Order Management API. Now three AI
+          applications need it:
+        </p>
+        <ol>
+          <li>A customer support chatbot</li>
+          <li>An internal operations assistant</li>
+          <li>Developers working in Cursor or Copilot</li>
+        </ol>
+        <p>
+          <strong>API only:</strong> each team writes its own tool definitions,
+          JSON schemas, API calls, authentication handling, and error handling.
+          That is the same integration written three times. When the API
+          changes, all three teams update and redeploy.
+        </p>
+        <p>
+          <strong>API + MCP server:</strong> you build one MCP server that wraps
+          the existing API. Each AI application connects to it and discovers the
+          tools automatically. When you add a new tool on the server, every
+          connected AI application can see it — no client code changes.
+        </p>
+        <p>
+          Notice what did <em>not</em> happen: the API did not disappear. The
+          MCP server sits in front of it and translates it into a format AI
+          applications understand.
+        </p>
 
-          <h2>A real example: the Order API</h2>
-          <p>
-            Imagine your company has an Order Management API. Now three AI
-            applications need it:
-          </p>
-          <ol>
-            <li>A customer support chatbot</li>
-            <li>An internal operations assistant</li>
-            <li>Developers working in Cursor or Copilot</li>
-          </ol>
-          <p>
-            <strong>API only:</strong> each team writes its own tool
-            definitions, JSON schemas, API calls, authentication handling, and
-            error handling. That is the same integration written three times.
-            When the API changes, all three teams update and redeploy.
-          </p>
-          <p>
-            <strong>API + MCP server:</strong> you build one MCP server that
-            wraps the existing API. Each AI application connects to it and
-            discovers the tools automatically. When you add a new tool on the
-            server, every connected AI application can see it — no client code
-            changes.
-          </p>
-          <p>
-            Notice what did <em>not</em> happen: the API did not disappear. The
-            MCP server sits in front of it and translates it into a format AI
-            applications understand.
-          </p>
+        <figure
+          class="architecture-diagram"
+          role="img"
+          aria-label="AI applications connect to an MCP server, which connects to an existing API or database."
+        >
+          <span class="diagram-node">AI apps</span>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <span class="diagram-node">MCP server</span>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <span class="diagram-node">Existing API / database</span>
+        </figure>
+        <p class="diagram-caption">The MCP server wraps the existing system.</p>
 
-          <figure
-            class="architecture-diagram"
-            role="img"
-            aria-label="AI applications connect to an MCP server, which connects to an existing API or database."
+        <h2>Why not put everything in the client?</h2>
+        <p>
+          A class library, dependency injection, and the repository pattern
+          share code <em>inside one application family</em> — same language,
+          same runtime, and every consumer redeploys when the library changes.
+        </p>
+        <p>
+          An MCP server shares a capability <em>with any AI application</em>
+          through a standard protocol. There is also a security boundary:
+          credentials and data stay on the server, and only the tools you choose
+          to expose are visible outside.
+        </p>
+        <p>
+          For my calculator demo, honestly, a server was overkill. It was for
+          learning the protocol. In real life, four math methods do not need
+          MCP.
+        </p>
+
+        <h2>What does the C# code look like?</h2>
+        <p>
+          In C#, you mark a class and its methods with attributes, and use
+          <code>[Description]</code> to explain the tool to the AI:
+        </p>
+        <!-- TODO: Replace the code sample with code from your own demo if you prefer. -->
+        <div class="code-sample">
+          <button
+            class="copy-code"
+            type="button"
+            data-copy-target="order-tools-code"
+            aria-label="Copy C# sample"
           >
-            <span class="diagram-node">AI apps</span>
-            <span class="diagram-arrow" aria-hidden="true">→</span>
-            <span class="diagram-node">MCP server</span>
-            <span class="diagram-arrow" aria-hidden="true">→</span>
-            <span class="diagram-node">Existing API / database</span>
-          </figure>
-          <p class="diagram-caption">
-            The MCP server wraps the existing system.
-          </p>
-
-          <h2>Why not put everything in the client?</h2>
-          <p>
-            A class library, dependency injection, and the repository pattern
-            share code <em>inside one application family</em> — same language,
-            same runtime, and every consumer redeploys when the library changes.
-          </p>
-          <p>
-            An MCP server shares a capability <em>with any AI application</em>
-            through a standard protocol. There is also a security boundary:
-            credentials and data stay on the server, and only the tools you
-            choose to expose are visible outside.
-          </p>
-          <p>
-            For my calculator demo, honestly, a server was overkill. It was for
-            learning the protocol. In real life, four math methods do not need
-            MCP.
-          </p>
-
-          <h2>What does the C# code look like?</h2>
-          <p>
-            In C#, you mark a class and its methods with attributes, and use
-            <code>[Description]</code> to explain the tool to the AI:
-          </p>
-          <!-- TODO: Replace the code sample with code from your own demo if you prefer. -->
-          <div class="code-sample">
-            <button
-              class="copy-code"
-              type="button"
-              data-copy-target="order-tools-code"
-              aria-label="Copy C# sample"
-            >
-              Copy code
-            </button>
-            <pre
-              class="code-block"
-            ><code id="order-tools-code"><span class="code-keyword">using</span> <span class="code-type">System.ComponentModel</span>;
+            Copy code
+          </button>
+          <pre
+            class="code-block"
+          ><code id="order-tools-code"><span class="code-keyword">using</span> <span class="code-type">System.ComponentModel</span>;
 <span class="code-keyword">using</span> <span class="code-type">ModelContextProtocol.Server</span>;
 
 <span class="code-attribute">[McpServerToolType]</span>
@@ -458,95 +469,101 @@
         <span class="code-keyword">return</span> <span class="code-string">$"Order {orderId} is shipped."</span>;
     }
 }</code></pre>
-          </div>
-          <p>
-            The <code>[Description]</code> text is not for the compiler — it is
-            instructions for the AI model. The model reads it to decide when to
-            call the tool and what value to pass. Clear descriptions mean fewer
-            wrong tool calls. This was the part I understood last, and it is one
-            of the most important parts.
-          </p>
+        </div>
+        <p>
+          The <code>[Description]</code> text is not for the compiler — it is
+          instructions for the AI model. The model reads it to decide when to
+          call the tool and what value to pass. Clear descriptions mean fewer
+          wrong tool calls. This was the part I understood last, and it is one
+          of the most important parts.
+        </p>
 
-          <h2>But can anyone use my MCP server?</h2>
-          <p>
-            This was my next doubt: if I publish an MCP server, can anyone just
-            come and use my tools?
-          </p>
-          <p>
-            The honest answer: MCP does not give you security by itself. You add
-            it, exactly like a normal Web API.
-          </p>
-          <ul>
-            <li>
-              <strong>Local server (stdio):</strong> it runs as a process on
-              your own machine and is not open on the network. For a demo, no
-              authentication is needed.
-            </li>
-            <li>
-              <strong>Remote server (HTTP):</strong> secure it like a normal
-              ASP.NET Core API. Use JWT or OAuth for authentication (who are
-              you?), scopes like <code>orders:read</code> and
-              <code>orders:write</code> for authorization (what can you do?),
-              checks inside the tool so a customer sees only their own order,
-              human approval for dangerous actions like payments or deletions,
-              plus audit logs and rate limits.
-            </li>
-          </ul>
-          <p>
-            In ASP.NET Core this is the pattern you already know:
-            <code>AddAuthentication()</code>,
-            <code>RequireAuthorization()</code> on the MCP endpoint, and claims
-            checks inside the tool.
-          </p>
+        <h2>But can anyone use my MCP server?</h2>
+        <p>
+          This was my next doubt: if I publish an MCP server, can anyone just
+          come and use my tools?
+        </p>
+        <p>
+          The honest answer: MCP does not give you security by itself. You add
+          it, exactly like a normal Web API.
+        </p>
+        <ul>
+          <li>
+            <strong>Local server (stdio):</strong> it runs as a process on your
+            own machine and is not open on the network. For a demo, no
+            authentication is needed.
+          </li>
+          <li>
+            <strong>Remote server (HTTP):</strong> secure it like a normal
+            ASP.NET Core API. Use JWT or OAuth for authentication (who are
+            you?), scopes like <code>orders:read</code> and
+            <code>orders:write</code> for authorization (what can you do?),
+            checks inside the tool so a customer sees only their own order,
+            human approval for dangerous actions like payments or deletions,
+            plus audit logs and rate limits.
+          </li>
+        </ul>
+        <p>
+          In ASP.NET Core this is the pattern you already know:
+          <code>AddAuthentication()</code>,
+          <code>RequireAuthorization()</code> on the MCP endpoint, and claims
+          checks inside the tool.
+        </p>
 
-          <h2>When is MCP <em>not</em> needed?</h2>
-          <p>Use a plain API directly when:</p>
-          <ul>
-            <li>
-              Only your one application uses the system, and you control the
-              full flow
-            </li>
-            <li>There is no AI application involved at all</li>
-            <li>The integration is simple and will not be reused</li>
-          </ul>
-          <p>
-            Add an MCP server when multiple AI applications or agents need the
-            same capability, when another team publishes the system for you, or
-            when you want tools to be discoverable and updated in one central
-            place.
-          </p>
+        <h2>When is MCP <em>not</em> needed?</h2>
+        <p>Use a plain API directly when:</p>
+        <ul>
+          <li>
+            Only your one application uses the system, and you control the full
+            flow
+          </li>
+          <li>There is no AI application involved at all</li>
+          <li>The integration is simple and will not be reused</li>
+        </ul>
+        <p>
+          Add an MCP server when multiple AI applications or agents need the
+          same capability, when another team publishes the system for you, or
+          when you want tools to be discoverable and updated in one central
+          place.
+        </p>
 
-          <h2>The one line to remember</h2>
-          <blockquote class="takeaway">
-            <strong
-              >API is for code calling a system. MCP is for AI discovering and
-              calling a system.</strong
-            >
-          </blockquote>
-          <p>
-            MCP does not replace your API. It wraps it, describes it for AI, and
-            lets many AI applications reuse it safely.
-          </p>
+        <h2>The one line to remember</h2>
+        <blockquote class="takeaway">
+          <strong
+            >API is for code calling a system. MCP is for AI discovering and
+            calling a system.</strong
+          >
+        </blockquote>
+        <p>
+          MCP does not replace your API. It wraps it, describes it for AI, and
+          lets many AI applications reuse it safely.
+        </p>
 
-          <h2>What is next</h2>
-          <p>
-            In Part 2, I will build the MCP server in C# step by step — the same
-            calculator demo I built this week, explained from zero. If you are a
-            .NET developer learning AI engineering, follow along and build it
-            with me.
-          </p>
-        </article>
+        <h2>What is next</h2>
+        <p>
+          In Part 2, I will build the MCP server in C# step by step — the same
+          calculator demo I built this week, explained from zero. If you are a
+          .NET developer learning AI engineering, follow along and build it with
+          me.
+        </p>
+      </article>
     </main>
 
     <footer class="site-footer container">
-      <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+      <a
+        class="nav-brand"
+        href="../index.html#home"
+        aria-label="Bhargav Patel, home"
+      >
         <span class="brand-mark">BP.</span>
         <span class="brand-name">Bhargav Patel</span>
       </a>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a class="footer-link" href="../index.html#home">Home</a>
         <a class="footer-link" href="./index.html">Blog</a>
-        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download
+          >Resume</a
+        >
         <a class="footer-link" href="../index.html#contact">Contact</a>
       </nav>
     </footer>

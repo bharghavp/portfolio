@@ -79,7 +79,11 @@
       }
       .post-card-featured {
         border-color: rgba(212, 175, 55, 0.42);
-        background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), var(--surface) 44%);
+        background: linear-gradient(
+          135deg,
+          rgba(212, 175, 55, 0.08),
+          var(--surface) 44%
+        );
       }
       .post-card:hover {
         border-color: rgba(212, 175, 55, 0.45);
@@ -192,63 +196,91 @@
     <div class="bg-grid" aria-hidden="true"></div>
     <header class="site-header">
       <div class="nav-shell">
-        <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+        <a
+          class="nav-brand"
+          href="../index.html#home"
+          aria-label="Bhargav Patel, home"
+        >
           <span class="brand-mark">BP.</span>
           <span class="brand-name">Bhargav Patel</span>
         </a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation">
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
           <span></span><span></span><span></span>
         </button>
-        <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <nav
+          class="nav-links"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
           <a class="nav-link" href="../index.html#home">Home</a>
           <a class="nav-link" href="./index.html">Blog</a>
-          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download
+            >Resume</a
+          >
           <a class="nav-link" href="../index.html#contact">Contact</a>
         </nav>
       </div>
     </header>
     <main class="container" id="main-content">
-        <p class="eyebrow">Engineering field notes</p>
-        <h1>Blog</h1>
-        <p class="intro">Notes on MCP, .NET development, and AI engineering.</p>
-        <section class="post-list" aria-label="Blog posts">
-          <article class="post-card post-card-featured">
-            <a href="./mcp-vs-api-dotnet.html">
-              <div class="post-card-meta">
-                <p class="post-series">MCP for .NET Developers · Part 1</p>
-                <span class="post-badge">Featured</span>
-              </div>
-              <h2>
-                MCP vs API: Why Do We Need an MCP Server If We Already Have an
-                API?
-              </h2>
-              <p class="post-description">
-                MCP vs API for .NET developers: why an MCP server helps when
-                multiple AI apps need the same system, and when a plain API is
-                enough.
-              </p>
-              <span class="post-read-time">20 December 2026 · 5 min read</span>
-            </a>
-          </article>
-        </section>
-        <aside class="author-follow" aria-labelledby="author-follow-title">
-          <div>
-            <p class="eyebrow">About</p>
-            <h2 id="author-follow-title">Bhargav Patel</h2>
-            <p>Senior .NET developer learning AI engineering in public.</p>
-          </div>
-          <a href="https://www.linkedin.com/in/bhargavpatel-dev/" target="_blank" rel="noopener noreferrer">Follow on LinkedIn ↗</a>
-        </aside>
+      <p class="eyebrow">Engineering field notes</p>
+      <h1>Blog</h1>
+      <p class="intro">Notes on MCP, .NET development, and AI engineering.</p>
+      <section class="post-list" aria-label="Blog posts">
+        <article class="post-card post-card-featured">
+          <a href="./mcp-vs-api-dotnet.html">
+            <div class="post-card-meta">
+              <p class="post-series">MCP for .NET Developers · Part 1</p>
+              <span class="post-badge">Featured</span>
+            </div>
+            <h2>
+              MCP vs API: Why Do We Need an MCP Server If We Already Have an
+              API?
+            </h2>
+            <p class="post-description">
+              MCP vs API for .NET developers: why an MCP server helps when
+              multiple AI apps need the same system, and when a plain API is
+              enough.
+            </p>
+            <span class="post-read-time">20 December 2026 · 5 min read</span>
+          </a>
+        </article>
+      </section>
+      <aside class="author-follow" aria-labelledby="author-follow-title">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="author-follow-title">Bhargav Patel</h2>
+          <p>Senior .NET developer learning AI engineering in public.</p>
+        </div>
+        <a
+          href="https://www.linkedin.com/in/bhargavpatel-dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Follow on LinkedIn ↗</a
+        >
+      </aside>
     </main>
     <footer class="site-footer container">
-      <a class="nav-brand" href="../index.html#home" aria-label="Bhargav Patel, home">
+      <a
+        class="nav-brand"
+        href="../index.html#home"
+        aria-label="Bhargav Patel, home"
+      >
         <span class="brand-mark">BP.</span>
         <span class="brand-name">Bhargav Patel</span>
       </a>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a class="footer-link" href="../index.html#home">Home</a>
         <a class="footer-link" href="./index.html">Blog</a>
-        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download>Resume</a>
+        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download
+          >Resume</a
+        >
         <a class="footer-link" href="../index.html#contact">Contact</a>
       </nav>
     </footer>
