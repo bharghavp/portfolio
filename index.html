@@ -117,7 +117,7 @@
     </script>
 
     <link
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist+Mono:wght@300;400;500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -1249,133 +1249,153 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Custom cursor -->
-    <div class="cursor" id="cursor"></div>
-
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <!-- Scroll progress -->
     <div id="progress-bar"></div>
 
     <!-- Background -->
     <div class="bg-grid"></div>
-    <!-- Mobile Nav Overlay -->
-    <div class="mobile-nav" id="mobileNav">
-      <a href="#about" class="mobile-link">About</a>
-      <a href="#value" class="mobile-link">What I Bring</a>
-      <a href="#skills" class="mobile-link">Skills</a>
-      <a href="./blog/index.html" class="mobile-link">Blog</a>
-      <a href="#contact" class="mobile-link">Contact</a>
-      <div class="mobile-nav-divider"></div>
-      <a
-        href="https://www.linkedin.com/in/bhargavpatel-dev/"
-        target="_blank"
-        class="mobile-link mobile-link-sm"
-        >LinkedIn ↗</a
-      >
-      <a
-        href="./Bhargav-Patel-Resume.pdf"
-        download
-        class="mobile-link mobile-link-sm"
-        >Resume ↓</a
-      >
-    </div>
-
-    <div class="container">
-      <!-- NAV -->
-      <nav>
-        <div class="nav-inner">
-          <div class="nav-name">Bhargav Patel</div>
-          <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#value">What I Bring</a>
-            <a href="#skills">Skills</a>
-            <a href="./blog/index.html">Blog</a>
-            <a href="#contact">Contact</a>
-            <a
-              href="https://www.linkedin.com/in/bhargavpatel-dev/"
-              target="_blank"
-              class="nav-icon-link"
-              title="LinkedIn"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                />
-              </svg>
-            </a>
-            <a href="./Bhargav-Patel-Resume.pdf" download class="nav-resume-btn"
-              >Resume ↓</a
-            >
-          </div>
-          <button class="hamburger" id="hamburger" aria-label="Open menu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </nav>
-
-      <!-- HERO -->
-      <div class="hero">
-        <div class="hero-badge">
-          <span class="hero-badge-dot"></span>
-          Considering Opportunities
-        </div>
-
-        <h1>Full Stack<br /><em>Developer.</em></h1>
-
-        <p class="hero-subtitle">
-          7+ years delivering production-grade enterprise software across .NET
-          Core, Angular, React, and Azure. I architect, build, and ship — from
-          backend APIs and cloud infrastructure to polished frontend experiences
-          and AI-powered features.
-        </p>
-
-        <div class="hero-details">
-          <div class="hero-detail-item">
-            <span class="hero-detail-label">Experience</span>
-            <span class="hero-detail-value">7+ Years</span>
-          </div>
-          <div class="hero-detail-item">
-            <span class="hero-detail-label">Specialization</span>
-            <span class="hero-detail-value">Enterprise & Gen AI</span>
-          </div>
-          <div class="hero-detail-item">
-            <span class="hero-detail-label">Work Style</span>
-            <span class="hero-detail-value">Remote / Hybrid</span>
-          </div>
-          <div class="hero-detail-item">
-            <span class="hero-detail-label">Location</span>
-            <span class="hero-detail-value">India (IST)</span>
-          </div>
-        </div>
-
-        <div class="hero-cta-group">
-          <a href="#contact" class="cta-button"><span>Get in Touch →</span></a>
-          <a
-            href="https://www.linkedin.com/in/bhargavpatel-dev/"
-            target="_blank"
-            class="cta-button-secondary"
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="nav-brand" href="#home" aria-label="Bhargav Patel, home">
+          <span class="brand-mark">BP.</span>
+          <span class="brand-name">Bhargav Patel</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          class="nav-links"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#value">What I Bring</a>
+          <a class="nav-link" href="#skills">Skills</a>
+          <a class="nav-link" href="./blog/index.html">Blog</a>
+          <a class="nav-link" href="#contact">Contact</a>
+          <a class="nav-cta" href="#contact"
+            >Let's Talk <span aria-hidden="true">↗</span></a
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-              />
-            </svg>
-            LinkedIn
-          </a>
-          <a
-            href="./Bhargav-Patel-Resume.pdf"
-            download
-            class="cta-button-secondary"
-            >↓ Resume</a
-          >
-        </div>
+        </nav>
       </div>
+    </header>
+
+    <main class="container" id="main-content">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Considering opportunities
+          </div>
+          <p class="hero-greeting">HELLO, I'M BHARGAV PATEL</p>
+          <h1 id="hero-title">
+            Engineering the future <span>with code &amp; AI.</span>
+          </h1>
+          <p class="hero-role">
+            Full Stack Engineer <span aria-hidden="true">|</span> AI Enthusiast
+          </p>
+          <p class="hero-description">
+            I build scalable enterprise applications and intelligent digital
+            experiences, combining strong software engineering with the
+            possibilities of Generative AI.
+          </p>
+          <div class="hero-tech-list" aria-label="Core technologies">
+            <span class="tech-badge">.NET</span>
+            <span class="tech-badge">Angular</span>
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Azure</span>
+            <span class="tech-badge">Generative AI</span>
+            <span class="tech-badge">MCP</span>
+            <span class="tech-badge">LLM Integration</span>
+          </div>
+          <div class="hero-actions">
+            <a
+              class="v2-button v2-button-secondary"
+              href="./Bhargav-Patel-Resume.pdf"
+              download
+              >Download Resume <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+
+        <div
+          class="hero-art"
+          role="img"
+          aria-label="Developer workspace showing C sharp and .NET, frontend development, MCP, LLM and RAG, and Azure Cloud."
+        >
+          <span class="floating-tech floating-tech-one">.NET Core</span>
+          <span class="floating-tech floating-tech-two">MCP · LLM</span>
+          <div class="editor-window">
+            <div class="editor-toolbar">
+              <span class="editor-window-dots" aria-hidden="true"
+                ><span></span><span></span><span></span
+              ></span>
+              <span class="editor-file">workspace / engineering-notes.cs</span>
+              <span class="editor-language">C#</span>
+            </div>
+            <div class="editor-content">
+              <pre class="editor-line-numbers" aria-hidden="true">
+01
+02
+03
+04
+05
+06
+07
+08
+09</pre
+              >
+              <pre
+                class="editor-code"
+              ><code><span class="code-comment">// FULL STACK ENGINEERING</span>
+<span class="code-purple">C# · ASP.NET Core · Web API</span>
+Angular · React · TypeScript
+
+<span class="code-comment">// INTELLIGENT WORKFLOWS</span>
+<span class="code-cyan">MCP · LLM · RAG</span>
+<span class="code-purple">Generative AI</span>
+
+<span class="code-comment">// CLOUD DELIVERY</span>
+<span class="code-green">Azure · Docker · CI/CD</span></code></pre>
+            </div>
+            <div class="editor-footer">
+              <span>Full Stack + AI Engineer</span>
+              <span>Enterprise · Cloud · AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero-highlights" aria-label="Professional highlights">
+        <div class="hero-stat">
+          <span class="hero-stat-value">7+ Years</span>
+          <span class="hero-stat-label">Experience</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">Full Stack</span>
+          <span class="hero-stat-label">Development</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">Enterprise</span>
+          <span class="hero-stat-label">Applications</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">Cloud + AI</span>
+          <span class="hero-stat-label">Engineering</span>
+        </div>
+      </section>
 
       <!-- ABOUT -->
       <section id="about">
@@ -1459,17 +1479,17 @@
 
           <div class="about-right">
             <div class="stat-card reveal reveal-delay-1">
-              <span class="stat-number" data-target="7">0</span>
+              <span class="stat-number">7+</span>
               <span class="stat-label"
                 >Years of<br />Production Experience</span
               >
             </div>
             <div class="stat-card reveal reveal-delay-2">
-              <span class="stat-number" data-target="10">0</span>
+              <span class="stat-number">10+</span>
               <span class="stat-label">Enterprise<br />Projects Shipped</span>
             </div>
             <div class="stat-card reveal reveal-delay-3">
-              <span class="stat-number" data-target="15">0</span>
+              <span class="stat-number">15+</span>
               <span class="stat-label">Technologies<br />in Production</span>
             </div>
           </div>
@@ -1664,7 +1684,7 @@
             Practical notes on Model Context Protocol, reliable LLM API
             integrations, and designing AI features with useful fallbacks.
           </p>
-          <a href="./blog.html" class="cta-button">
+          <a href="./blog/index.html" class="cta-button">
             <span>Visit the blog →</span>
           </a>
         </div>
@@ -1711,167 +1731,30 @@
           </a>
         </div>
       </section>
+    </main>
 
-      <!-- FOOTER -->
-      <footer class="reveal">
-        <span class="footer-name">Bhargav Patel</span>
-        <div class="footer-links">
-          <a
-            href="https://www.linkedin.com/in/bhargavpatel-dev/"
-            target="_blank"
-            class="footer-link"
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-              />
-            </svg>
-            LinkedIn
-          </a>
-          <a href="./Bhargav-Patel-Resume.pdf" download class="footer-link"
-            >↓ Resume</a
-          >
-        </div>
-        <a href="#" class="back-to-top">↑ Top</a>
-      </footer>
-    </div>
-    <!-- end .container -->
-
-    <script>
-      // ─── CUSTOM CURSOR ───
-      const cursor = document.getElementById("cursor");
-
-      document.addEventListener("mousemove", (e) => {
-        cursor.style.left = e.clientX + "px";
-        cursor.style.top = e.clientY + "px";
-      });
-
-      document
-        .querySelectorAll(
-          "a, button, .skill-tag, .stat-card, .contact-card, .skill-card",
-        )
-        .forEach((el) => {
-          el.addEventListener("mouseenter", () =>
-            cursor.classList.add("hover"),
-          );
-          el.addEventListener("mouseleave", () =>
-            cursor.classList.remove("hover"),
-          );
-        });
-
-      // ─── SCROLL PROGRESS ───
-      const progressBar = document.getElementById("progress-bar");
-      window.addEventListener("scroll", () => {
-        const scrolled = window.scrollY;
-        const maxScroll =
-          document.documentElement.scrollHeight - window.innerHeight;
-        progressBar.style.width = (scrolled / maxScroll) * 100 + "%";
-      });
-
-      // ─── SCROLL REVEAL ───
-      const reveals = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              // Trigger counter animation when stat cards become visible
-              const num = entry.target.querySelector("[data-target]");
-              if (num) animateCounter(num);
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
-      );
-
-      reveals.forEach((el) => observer.observe(el));
-
-      // ─── COUNTER ANIMATION ───
-      function animateCounter(el) {
-        const target = parseInt(el.dataset.target);
-        const suffix = el.nextElementSibling?.textContent.includes("Experience")
-          ? "+"
-          : el.nextElementSibling?.textContent.includes("Projects")
-            ? "+"
-            : "+";
-        let current = 0;
-        const step = target / 40;
-        const timer = setInterval(() => {
-          current = Math.min(current + step, target);
-          el.textContent = Math.floor(current) + suffix;
-          if (current >= target) clearInterval(timer);
-        }, 35);
-      }
-
-      // ─── HAMBURGER MENU ───
-      const hamburger = document.getElementById("hamburger");
-      const mobileNav = document.getElementById("mobileNav");
-
-      hamburger.addEventListener("click", () => {
-        hamburger.classList.toggle("open");
-        mobileNav.classList.toggle("open");
-      });
-
-      document.querySelectorAll(".mobile-link").forEach((link) => {
-        link.addEventListener("click", () => {
-          hamburger.classList.remove("open");
-          mobileNav.classList.remove("open");
-        });
-      });
-
-      // ─── NAV ACTIVE STATE ON SCROLL ───
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-links a");
-
-      window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach((section) => {
-          const sectionTop = section.offsetTop - 140;
-          if (window.scrollY >= sectionTop)
-            current = section.getAttribute("id");
-        });
-        navLinks.forEach((link) => {
-          link.style.color =
-            link.getAttribute("href") === `#${current}` ? "var(--accent)" : "";
-        });
-      });
-
-      // ─── SKILL TAG RIPPLE ───
-      document.querySelectorAll(".skill-tag").forEach((tag) => {
-        tag.addEventListener("click", function (e) {
-          const ripple = document.createElement("span");
-          ripple.style.cssText = `
-        position:absolute; border-radius:50%;
-        width:80px; height:80px;
-        margin-top:-40px; margin-left:-40px;
-        background:var(--accent-dim);
-        animation:rippleAnim 0.6s linear;
-        pointer-events:none;
-        left:${e.offsetX}px; top:${e.offsetY}px;
-      `;
-          this.style.position = "relative";
-          this.style.overflow = "hidden";
-          this.appendChild(ripple);
-          setTimeout(() => ripple.remove(), 600);
-        });
-      });
-
-      const style = document.createElement("style");
-      style.textContent = `@keyframes rippleAnim { to { transform: scale(3); opacity: 0; } }`;
-      document.head.appendChild(style);
-
-      // ─── TILT EFFECT ON SKILL CARDS ───
-      document.querySelectorAll(".skill-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `translateY(-6px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.transform = "";
-        });
-      });
-    </script>
+    <!-- FOOTER -->
+    <footer class="container reveal">
+      <span class="footer-name">Bhargav Patel</span>
+      <div class="footer-links">
+        <a
+          href="https://www.linkedin.com/in/bhargavpatel-dev/"
+          target="_blank"
+          class="footer-link"
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+            />
+          </svg>
+          LinkedIn
+        </a>
+        <a href="./Bhargav-Patel-Resume.pdf" download class="footer-link"
+          >↓ Resume</a
+        >
+      </div>
+      <a href="#" class="back-to-top">↑ Top</a>
+    </footer>
+    <script src="./script.js" defer></script>
   </body>
 </html>
