@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Part 4: Using My MCP Server in My Own Client, Cursor and Copilot | Bhargav
+      Patel
+    </title>
+    <meta
+      name="description"
+      content="How I used my C# MCP server in my own client with Gemini, and what problem integrating the same server with Cursor or Copilot solves."
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:title"
+      content="Part 4: Using My MCP Server in My Own Client, Cursor and Copilot"
+    />
+    <meta
+      property="og:description"
+      content="How I used my C# MCP server in my own client with Gemini, and what problem integrating the same server with Cursor or Copilot solves."
+    />
+    <meta
+      property="og:url"
+      content="https://bhargavpatel-dev.netlify.app/blog/mcp-client-cursor-copilot-csharp"
+    />
+    <meta property="og:site_name" content="Bhargav Patel" />
+    <meta name="theme-color" content="#050508" />
+    <link
+      rel="canonical"
+      href="https://bhargavpatel-dev.netlify.app/blog/mcp-client-cursor-copilot-csharp"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050508;
+        --surface: #0f0f15;
+        --text: #e8e8f0;
+        --muted: #b6c0d0;
+        --line: #282833;
+        --accent: #d4af37;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        line-height: 1.7;
+      }
+      a {
+        color: inherit;
+      }
+      .container {
+        width: min(1120px, calc(100% - 3rem));
+        margin: 0 auto;
+      }
+      main {
+        padding: 2.8rem 0 1rem;
+      }
+      .series-label {
+        color: var(--accent);
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      h1 {
+        margin: 0.75rem 0 1.2rem;
+        font-size: 2.75rem;
+        line-height: 1.12;
+      }
+      .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.2rem;
+        padding: 0 0 1.5rem;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.67rem;
+      }
+      .post-meta strong {
+        color: var(--text);
+        font-weight: 400;
+      }
+      .post-content {
+        max-width: 960px;
+        margin: 2rem auto 0;
+        color: var(--text);
+        font-size: 1rem;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+      .post-content h2 {
+        margin: 2rem 0 0.7rem;
+        color: var(--text);
+        font-size: 1.8rem;
+      }
+      .post-content h3 {
+        margin: 1.35rem 0 0.55rem;
+        color: var(--text);
+        font-size: 1.35rem;
+      }
+      .post-content p + p {
+        margin-top: 1rem;
+      }
+      .post-content strong {
+        color: var(--text);
+        font-weight: 400;
+      }
+      .post-content em {
+        color: var(--text);
+      }
+      .post-content ul,
+      .post-content ol {
+        padding-left: 1.5rem;
+        margin: 0.8rem 0 1rem;
+      }
+      .post-content li + li {
+        margin-top: 0.5rem;
+      }
+      .code-block {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0;
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        font-family: "Geist Mono", monospace;
+        font-size: 0.78rem;
+        line-height: 1.8;
+        white-space: pre;
+        overflow-wrap: normal;
+        tab-size: 4;
+      }
+      .code-sample {
+        position: relative;
+        max-width: 100%;
+        min-width: 0;
+        margin: 1.2rem 0;
+      }
+      .table-scroll {
+        max-width: 100%;
+        margin: 1.2rem 0;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .comparison-table {
+        width: 100%;
+        min-width: 44rem;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      .comparison-table th {
+        background: rgba(212, 175, 55, 0.08);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .comparison-table td:first-child {
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .comparison-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .code-block code {
+        font: inherit;
+      }
+      .post-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 3.5rem;
+        padding: 1.5rem 0 2rem;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 650px) {
+        .container {
+          width: calc(100% - 2.5rem);
+        }
+        main {
+          padding-top: 3rem;
+        }
+        h1 {
+          font-size: 2.25rem;
+        }
+        .post-content {
+          font-size: 0.94rem;
+        }
+        .post-content h2 {
+          font-size: 1.55rem;
+        }
+        .post-footer {
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a
+          class="nav-brand"
+          href="../index.html#home"
+          aria-label="Bhargav Patel, home"
+        >
+          <span class="brand-mark">BP.</span>
+          <span class="brand-name">Bhargav Patel</span>
+        </a>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          class="nav-links"
+          id="primary-navigation"
+          aria-label="Main navigation"
+        >
+          <a class="nav-link" href="../index.html#home">Home</a>
+          <a class="nav-link" href="./index.html">Blog</a>
+          <a class="nav-link" href="../Bhargav-Patel-Resume.pdf" download
+            >Resume</a
+          >
+          <a class="nav-link" href="../index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" id="main-content">
+      <p class="series-label">MCP for .NET Developers · Part 4</p>
+      <h1>Part 4: Using My MCP Server in My Own Client, Cursor and Copilot</h1>
+      <div class="post-meta">
+        <span>By <strong>Bhargav Patel</strong></span>
+        <span
+          >Published: <time datetime="2026-12-25">25 December 2026</time></span
+        >
+        <span>Reading time: <strong>7 min read</strong></span>
+      </div>
+
+      <article class="post-content">
+        <h2>The problem I had</h2>
+        <p>
+          In <a href="./mcp-tools-resources-prompts-csharp.html">Part 3</a>, my
+          calculator MCP server worked. But it worked only with my own custom
+          client. I wrote all the client code myself: connecting to the server,
+          discovering tools, resources and prompts, sending them to Gemini, and
+          executing whatever Gemini decided to call.
+        </p>
+        <p>
+          That raised a simple question in my mind: if I have to write a full
+          client myself, what is the real benefit of MCP? Why not just call my
+          C# methods directly?
+        </p>
+        <p>This part answers that question from my own experience.</p>
+
+        <h2>How I used the server in my own MCP client</h2>
+        <p>My client does five things, in order:</p>
+        <ol>
+          <li><em>Connect</em> to the Calculator MCP Server over stdio.</li>
+          <li>
+            <em>Discover</em> what the server offers:
+            <code>ListToolsAsync()</code>, <code>ListResourcesAsync()</code> and
+            <code>ListPromptsAsync()</code>.
+          </li>
+          <li>
+            <em>Convert</em> the MCP tools into Gemini function declarations,
+            plus one extra function, <code>read_mcp_resource</code>, so Gemini
+            can decide when to read the <code>calculator://info</code> resource.
+          </li>
+          <li>
+            <em>Get the prompt:</em> the user selects an explanation level
+            (beginner, intermediate or advanced), the client calls
+            <code>GetPromptAsync("calculator_assistant", ...)</code> and inserts
+            the prompt messages into the Gemini conversation.
+          </li>
+          <li>
+            <em>Execute:</em> when Gemini calls a tool, my client routes it back
+            to the MCP server and returns the result, until Gemini gives the
+            final answer.
+          </li>
+        </ol>
+        <p>
+          I start a local server by configuring the stdio transport with
+          <code>dotnet</code> and the project arguments, then creating the MCP
+          client from that transport:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var transport = new StdioClientTransport(
+    new StdioClientTransportOptions
+    {
+        Name = "Calculator Server",
+        Command = "dotnet",
+        Arguments =
+        [
+            "run",
+            "--project",
+            @"C:\DotnetConcepts\SimpleMCP\CalculatorMCPServer\CalculatorMCPServer.csproj"
+        ]
+    });
+
+await using var mcpClient =
+    await McpClient.CreateAsync(transport);</code></pre>
+        </div>
+        <p>
+          I discover the tools and convert them into function declarations that
+          Gemini can receive:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var mcpTools = await mcpClient.ListToolsAsync();
+
+var functionDeclarations =
+    McpToolConverter.ConvertMcpToolsToGeminiFunctions(mcpTools);</code></pre>
+        </div>
+
+        <h2>Discover and retrieve Resources</h2>
+        <p>
+          I first call <code>ListResourcesAsync()</code> to discover the
+          resources the server offers. For each one, the client can use its URI
+          with <code>ReadResourceAsync()</code> to retrieve its contents:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var resources = await mcpClient.ListResourcesAsync();
+
+foreach (var resource in resources)
+{
+    Console.WriteLine($"{resource.Name} - {resource.Uri}");
+    var resourceContent = await mcpClient.ReadResourceAsync(
+        resource.Uri
+    );
+}</code></pre>
+        </div>
+        <p>
+          In my client, I also let Gemini request the resource when it needs
+          information about the server, its operations or restrictions. I add a
+          <code>read_mcp_resource</code> function to the functions converted
+          from MCP tools:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var resourceFunction = new FunctionDeclaration
+{
+    Name = "read_mcp_resource",
+    Description =
+    "Use this function whenever the user asks about calculator server information, supported operations," +
+    " capabilities, limitations, or restrictions. You MUST read the MCP resource instead of answering from " +
+    "tool descriptions.",
+    Parameters = new Schema
+    {
+        Type = Google.GenAI.Types.Type.Object,
+        Properties = new Dictionary&lt;string, Schema&gt;
+        {
+            ["resourceUri"] = new Schema
+            {
+                Type = Google.GenAI.Types.Type.String,
+                Description = "The URI of the MCP resource to read."
+            }
+        },
+        Required = ["resourceUri"]
+    }
+};
+
+var allFunctions = new List&lt;FunctionDeclaration&gt;(
+    functionDeclarations
+);
+
+allFunctions.Add(resourceFunction);</code></pre>
+        </div>
+        <p>
+          I give Gemini a system instruction to call this function for those
+          questions. When Gemini calls it, my client reads the requested URI
+          through <code>McpResourceReader.ReadAsync()</code>. Other function
+          calls go to <code>McpToolExecutor.ExecuteAsync()</code>:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>if (functionCall.Name == "read_mcp_resource")
+{
+    string resourceUri =
+        functionCall.Args!["resourceUri"].ToString()!;
+
+    result = await McpResourceReader.ReadAsync(
+        mcpClient,
+        resourceUri
+    );
+}
+else
+{
+    result = await McpToolExecutor.ExecuteAsync(
+        mcpClient,
+        functionCall,
+        mcpTools
+    );
+}</code></pre>
+        </div>
+        <p>
+          The result is returned to Gemini as a function response. My client
+          sends the function results back to Gemini and asks it for the next
+          response.
+        </p>
+        <p>
+          I put the MCP function declarations into the Gemini configuration and
+          instruct the model to read the resource for server information and
+          restrictions:
+        </p>
+        <div class="code-sample">
+          <pre class="code-block"><code>var config = new GenerateContentConfig
+{
+    Tools =
+    [
+        new Google.GenAI.Types.Tool
+        {
+            FunctionDeclarations = allFunctions
+        }
+    ],
+    SystemInstruction = new Content
+    {
+        Parts =
+        [
+            new Part
+            {
+                Text = """
+                You are an AI assistant connected to a Calculator MCP Server.
+
+                When the user asks about server information,
+                supported operations, capabilities, or restrictions,
+                you MUST call read_mcp_resource.
+
+                Do not answer these questions using your own knowledge
+                or tool descriptions.
+                """
+            }
+        ]
+    }
+};</code></pre>
+        </div>
+
+        <h2>Discover and retrieve Prompts</h2>
+        <p>
+          I call <code>ListPromptsAsync()</code> to discover the prompts and
+          show their names and descriptions. After the user selects an
+          explanation level, I call
+          <code>GetPromptAsync("calculator_assistant", ...)</code> with that
+          level:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var prompts = await mcpClient.ListPromptsAsync();
+
+foreach (var prompt in prompts)
+{
+    Console.WriteLine(
+        $"{prompt.Name} - {prompt.Description}"
+    );
+}
+
+var promptResult = await mcpClient.GetPromptAsync(
+    "calculator_assistant",
+    new Dictionary&lt;string, object?&gt;
+    {
+        ["level"] = level
+    }
+);</code></pre>
+        </div>
+        <p>
+          The returned prompt messages are text content blocks. I map their
+          roles and text into Gemini content, then insert those messages before
+          the user's question:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var promptMessages = promptResult.Messages
+    .Where(message =&gt; message.Content is TextContentBlock)
+    .Select(message =&gt; new Content
+    {
+        Role = message.Role.ToString()
+            .Equals("Assistant", StringComparison.OrdinalIgnoreCase)
+                ? "model"
+                : "user",
+        Parts =
+        [
+            new Part
+            {
+                Text = ((TextContentBlock)message.Content).Text
+            }
+        ]
+    })
+    .ToList();
+
+conversation.InsertRange(0, promptMessages);</code></pre>
+        </div>
+
+        <h2>Calling Gemini and handling function calls</h2>
+        <p>
+          I create the Gemini client, select the model and pass the conversation
+          and configured functions to <code>GenerateContentAsync()</code>:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var geminiClient = new Client(apiKey: apiKey);
+
+const string model = "gemini-2.5-flash";
+
+var response = await geminiClient.Models.GenerateContentAsync(
+    model: model,
+    contents: conversation,
+    config: config
+);</code></pre>
+        </div>
+        <p>
+          If Gemini returns function calls, my client adds Gemini's call to the
+          conversation, executes each call through the MCP server or resource
+          reader, sends the function responses back to Gemini, and asks for the
+          next response. It repeats until Gemini has no more function calls and
+          returns its final answer.
+        </p>
+        <p>
+          When there are no more function calls, the loop prints Gemini's
+          response and stops:
+        </p>
+        <div class="code-sample">
+          <pre
+            class="code-block"
+          ><code>var functionCalls = response.FunctionCalls;
+
+// No more tool calls: Gemini has generated its final answer.
+if (functionCalls == null || functionCalls.Count == 0)
+{
+    Console.WriteLine("\nGemini Final Response:");
+    Console.WriteLine(response.Text);
+    break;
+}</code></pre>
+        </div>
+        <p>
+          In one real run, I asked: "Calculate 100 multiplied by 20, then add
+          500 and divide the result by 5. Explain every step and also tell me
+          what restriction applies to division in the calculator server."
+        </p>
+        <p>
+          The client executed multiply (2000), add (2500) and divide (500)
+          through MCP tools, read the <code>calculator://info</code> resource
+          for the division restriction, and Gemini answered with the steps,
+          final result 500, and "division by zero is not allowed" from the
+          resource.
+        </p>
+        <p>
+          That run proved my server, client and LLM work together. But I had to
+          build and maintain the whole client myself.
+        </p>
+
+        <h2>What problem does Cursor or Copilot integration solve?</h2>
+        <p>
+          Cursor and Copilot are ready-made MCP hosts. They already have the
+          client built in. Instead of writing client code, I only add my server
+          in their MCP configuration, and the host discovers my tools, resource
+          and prompt by itself.
+        </p>
+        <p>This solves four problems:</p>
+        <ol>
+          <li>
+            <em>No custom client to maintain.</em> Discovery, tool calling and
+            conversation handling are already done by the host.
+          </li>
+          <li>
+            <em>One server, many AI apps.</em> The same server works in my
+            client, Cursor, Copilot, or any compatible host. I write the
+            capability once.
+          </li>
+          <li>
+            <em>Proof of the standard.</em> If my server works in an existing
+            host, it follows the real MCP protocol — not just my own client's
+            expectations.
+          </li>
+          <li>
+            <em>Real product value.</em> In a company, one MCP server can expose
+            an order API or support documents to every AI tool the team uses,
+            instead of each team building its own integration.
+          </li>
+        </ol>
+
+        <h2>How the integration looks</h2>
+        <p>
+          For a local stdio server, the host only needs the command that starts
+          the server. In my client, that means the command
+          <code>dotnet</code> and the project arguments:
+        </p>
+        <div class="code-sample">
+          <pre class="code-block"><code>Command = "dotnet",
+Arguments =
+[
+    "run",
+    "--project",
+    @"C:\DotnetConcepts\SimpleMCP\CalculatorMCPServer\CalculatorMCPServer.csproj"
+]</code></pre>
+        </div>
+        <p>
+          The key detail is that the host gets the same executable and arguments
+          as my own client. The host starts the server over stdio; I do not make
+          a separate calculator server for each AI app.
+        </p>
+
+        <h3>In VS Code with Copilot</h3>
+        <p>
+          I open <em>MCP: Add Server</em> and choose <em>Command (stdio)</em>. I
+          enter <code>dotnet</code> as the command, then provide
+          <code>run</code>, <code>--project</code> and my
+          <code>CalculatorMCPServer.csproj</code> path as its arguments. I give
+          the server an ID such as <code>calculator</code>.
+        </p>
+
+        <h3>In Cursor</h3>
+        <p>
+          In Cursor, I put the same server command and arguments in the
+          <code>mcpServers</code> section of <code>mcp.json</code>. The
+          important part is to point it at the same project and launch it with
+          the same stdio command, rather than writing another MCP client.
+        </p>
+        <p>
+          Once configured, the host discovers the server's tools, resource and
+          prompt. I do not have to repeat my custom client's
+          <code>ListToolsAsync()</code>, <code>ListResourcesAsync()</code>,
+          <code>ListPromptsAsync()</code> and Gemini function-routing code in
+          each host.
+        </p>
+        <p>
+          To try the connection, I can ask the host in plain English: "Use the
+          calculator MCP server to multiply 125 by 8." The host discovers the
+          multiply tool and calls it. No client code from my side.
+        </p>
+
+        <h2>My own client vs a ready-made host</h2>
+        <div
+          class="table-scroll"
+          role="region"
+          aria-label="Comparison of my own MCP client and a ready-made host"
+          tabindex="0"
+        >
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">My own MCP client</th>
+                <th scope="col">Cursor / Copilot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Who writes the client?</td>
+                <td>Me</td>
+                <td>Already built in</td>
+              </tr>
+              <tr>
+                <td>Setup</td>
+                <td>Full C# client project</td>
+                <td>One config entry</td>
+              </tr>
+              <tr>
+                <td>Best for</td>
+                <td>Learning the protocol, custom product behaviour</td>
+                <td>Daily use, team tools, quick testing</td>
+              </tr>
+              <tr>
+                <td>What it proves</td>
+                <td>I understand discovery and tool calling</td>
+                <td>My server follows the MCP standard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Both are useful. Building my own client taught me how MCP really
+          works. Integrating with Cursor or Copilot is how the same server
+          becomes useful everywhere.
+        </p>
+
+        <h2>What I learned</h2>
+        <ol>
+          <li>
+            MCP's real power is not my calculator. It is that one server can be
+            reused by many AI hosts without new integration code each time.
+          </li>
+          <li>
+            Discovery is the heart of MCP: the host asks the server what it
+            offers, then uses it.
+          </li>
+          <li>
+            A custom client is for learning and special behaviour. A ready-made
+            host is for everyday use.
+          </li>
+          <li>
+            If I build one good MCP server for a real API, every AI tool in my
+            team can use it.
+          </li>
+        </ol>
+
+        <h2>What is next</h2>
+        <p>
+          In Part 5, I will move from a calculator to a real API: wrapping an
+          existing API as an MCP server, so the tools do real product work
+          instead of demo calculations.
+        </p>
+        <p>
+          I am still learning MCP step by step, one part at a time. If you are a
+          .NET developer starting with MCP, build the small calculator first.
+          The concepts become easy when your own code is running.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer container">
+      <a
+        class="nav-brand"
+        href="../index.html#home"
+        aria-label="Bhargav Patel, home"
+      >
+        <span class="brand-mark">BP.</span>
+        <span class="brand-name">Bhargav Patel</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="../index.html#home">Home</a>
+        <a class="footer-link" href="./index.html">Blog</a>
+        <a class="footer-link" href="../Bhargav-Patel-Resume.pdf" download
+          >Resume</a
+        >
+        <a class="footer-link" href="../index.html#contact">Contact</a>
+      </nav>
+    </footer>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

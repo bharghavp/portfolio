@@ -23,4 +23,8 @@
     <loc>https://bhargavpatel-dev.netlify.app/blog/mcp-tools-resources-prompts-csharp</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://bhargavpatel-dev.netlify.app/blog/mcp-client-cursor-copilot-csharp</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
